@@ -1,325 +1,701 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AliGorithm.py | Portfolyo</title>
-    <link rel="icon" href="favicon.png" type="image/png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root { 
-            --bg-color: #f4f7f6; 
-            --container-bg: white; 
-            --text-color: #333; 
-            --subtitle-color: #666; 
-            --card-border: #eee; 
-            --card-hover-shadow: 0 5px 15px rgba(0,0,0,0.05); 
-            --header-color: #000;
-            --accent-color: #007bff;
-            --badge-bg: rgba(0, 123, 255, 0.1);
-        }
-        
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: var(--bg-color); 
-            margin: 0; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            min-height: 100vh; 
-            color: var(--text-color); 
-            transition: background 0.3s, color 0.3s; 
-        }
-        
-        .header-top { 
-            position: absolute; 
-            top: 20px; 
-            right: 20px; 
-            text-align: right; 
-            z-index: 100; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 10px;
-            align-items: flex-end;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AliGorithm.py | Ali Kaya</title>
+<meta name="description" content="Ali Kaya — yapay zekâ, mobil uygulama ve çevre teknolojileri üzerine çalışan yazılım geliştirici.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#0b0a1f;
+  --bg2:#120f2e;
+  --glass:rgba(22,18,52,.62);
+  --glass-2:rgba(30,24,66,.55);
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --text:#f4f1ff;
+  --muted:#b7b0d6;
+  --dim:#8c84b3;
+  --orange:#ff9a3c;
+  --amber:#ffc75a;
+  --pink:#ff5fa2;
+  --violet:#8b5cf6;
+  --green:#7cf06a;
+  --grad:linear-gradient(90deg,#ffb347 0%,#ff7a59 45%,#ff5fa2 100%);
+  --radius:18px;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1280px,92%);margin:0 auto}
 
-        .contact-btn { 
-            padding: 8px 15px; 
-            background-color: var(--accent-color); 
-            color: white; 
-            border-radius: 20px; 
-            text-decoration: none; 
-            font-size: 0.9rem; 
-            font-weight: 500;
-        }
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(11,10,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(120,160,255,.35))}
+.brand small{font-weight:500;color:var(--muted)}
+.menu{display:flex;gap:34px;font-size:.88rem;font-weight:500}
+.menu a{color:#e9e5ff;opacity:.88;position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--grad);transition:right .25s}
+.menu a:hover{opacity:1}.menu a:hover::after{right:0}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border:1px solid var(--line-2);border-radius:999px;font-size:.84rem;font-weight:600;background:rgba(255,255,255,.04);transition:.25s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.09)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
 
-        .mode-toggle { 
-            background: rgba(255,255,255,0.85); 
-            border: 2px solid var(--text-color); 
-            color: var(--text-color); 
-            padding: 5px 10px; 
-            border-radius: 15px; 
-            cursor: pointer; 
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:760px;height:100vh;max-height:900px;overflow:hidden}
+.hero-scene{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,rgba(11,10,31,0) 0%,rgba(11,10,31,.7) 65%,var(--bg) 100%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,31,.78) 0%,rgba(11,10,31,.35) 38%,rgba(11,10,31,0) 60%);z-index:1;pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding-top:150px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);font-size:.78rem;color:#e6e1ff;backdrop-filter:blur(6px)}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.pill i{font-style:normal;opacity:.5}
+h1.hero-title{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.06;letter-spacing:-.035em;margin:26px 0 22px;font-weight:800;max-width:960px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:1.08rem;line-height:1.6;color:#ddd7f5;max-width:430px;margin:0 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:var(--grad);color:#1b0f22;font-weight:700;font-size:.92rem;box-shadow:0 10px 30px -8px rgba(255,122,89,.7);transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(255,122,89,.85)}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-weight:600;font-size:.92rem;background:rgba(10,8,30,.25);backdrop-filter:blur(6px);transition:.2s}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+.quote-card{position:absolute;z-index:2;right:max(4%,calc((100% - 1280px)/2));top:250px;width:240px;padding:22px 22px 18px;border-radius:16px;background:rgba(40,28,80,.42);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.95rem;line-height:1.55}
+.quote-card .q1,.quote-card .q2{font-size:1.6rem;line-height:1;color:#cdb8ff;font-family:Georgia,serif}
+.quote-card .q2{text-align:right;margin-top:-8px}
+.quote-card small{display:block;margin-top:12px;color:var(--muted);font-size:.8rem}
 
-        body.dark-mode .mode-toggle {
-            background: rgba(30,30,30,0.85);
-        }
+/* ---------- MAIN GRID ---------- */
+.board{position:relative;z-index:5;margin-top:-250px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.col{display:flex;flex-direction:column;gap:22px;min-width:0}
 
-        .banner-container { 
-            width: 100%; 
-            height: 300px; 
-            background-image: url('Kapak_Fotoğrafı.jpg'); 
-            background-size: cover; 
-            background-position: center; 
-            background-repeat: no-repeat; 
-        }
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 8px}
+.stat{display:flex;align-items:center;gap:14px;padding:6px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.05rem;color:var(--amber);background:rgba(255,199,90,.08)}
+.stat b{display:block;font-size:1.4rem;letter-spacing:-.02em}
+.stat span{font-size:.76rem;color:var(--muted)}
 
-        .page-layout {
-            width: 94%;
-            max-width: 1380px;
-            margin: -50px auto 0;
-            display: grid;
-            grid-template-columns: 360px minmax(0, 1fr);
-            gap: 28px;
-            align-items: start;
-            position: relative;
-            z-index: 10;
-        }
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px}
+.sec-h h2{font-size:1.25rem;margin:0;display:flex;align-items:center;gap:12px;letter-spacing:-.01em}
+.sec-h h2::after{content:"";width:26px;height:3px;border-radius:3px;background:var(--grad)}
+.sec-h a{font-size:.8rem;color:var(--muted)}
+.sec-h a:hover{color:#fff}
 
-        .cv-sidebar {
-            background: var(--container-bg);
-            border-radius: 20px;
-            padding: 28px 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: left;
-            position: sticky;
-            top: 24px;
-        }
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(255,160,90,.45);box-shadow:0 18px 40px -18px rgba(255,122,89,.55)}
+.pmedia{position:relative;height:150px;overflow:hidden;display:grid;place-items:center}
+.pmedia .blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.4) brightness(.6);transform:scale(1.1)}
+.pmedia .icon{position:relative;width:92px;height:92px;border-radius:22px;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12);transition:transform .35s}
+.pcard:hover .pmedia .icon{transform:scale(1.07) rotate(-2deg)}
+.ptag{position:absolute;top:12px;right:12px;font-size:.68rem;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(10,8,26,.7);border:1px solid var(--line-2)}
+.pbody{padding:16px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pbody h3{margin:0;font-size:1.12rem;display:flex;align-items:center;gap:8px}
+.pbody h3 i{color:var(--orange);font-size:.85rem;transition:transform .2s}
+.pcard:hover .pbody h3 i{transform:translateX(4px)}
+.pbody p{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted);flex:1}
+.pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.68rem;font-weight:600;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.pfoot .fa-arrow-up-right-from-square{color:var(--dim);font-size:.8rem}
 
-        .cv-header {
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 14px;
-            margin-bottom: 18px;
-        }
+/* timeline */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:8px 4px}
+.timeline::before{content:"";position:absolute;left:24px;right:24px;top:26px;border-top:2px dashed rgba(255,255,255,.12)}
+.tl{position:relative;display:flex;gap:12px;align-items:flex-start;padding-right:8px}
+.tl .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line-2);color:var(--green);font-size:1rem;box-shadow:0 0 0 6px var(--bg)}
+.tl:nth-child(3) .ic{color:#a78bfa}
+.tl b{display:block;font-size:1rem;margin-top:2px}
+.tl span{font-size:.78rem;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
 
-        .cv-header h2 {
-            margin: 0;
-            font-size: 1.35rem;
-            color: var(--header-color);
-        }
+/* right column */
+.panel{padding:20px}
+.tech{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tech .t{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.25s;position:relative}
+.tech .t:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.tech .t img{width:30px;height:30px}
+.tech .t[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.7rem;padding:4px 8px;border-radius:6px;background:#000;border:1px solid var(--line-2)}
+.gh-live{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.gh-live b{color:#fff}
+.gh-live .live{display:inline-flex;align-items:center;gap:6px}
+.gh-live .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
 
-        .cv-header span {
-            display: inline-block;
-            margin-top: 4px;
-            font-size: 0.82rem;
-            color: var(--accent-color);
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
+.term{border-color:rgba(124,240,106,.35);box-shadow:0 0 0 1px rgba(124,240,106,.08),0 0 40px -10px rgba(124,240,106,.35);background:rgba(8,10,20,.82);overflow:hidden}
+.term-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.term-h b{display:flex;align-items:center;gap:10px;font-size:.95rem}
+.term-h b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.term-h small{font-size:.72rem;color:#b69cff;font-family:var(--mono)}
+.term-h small em{color:var(--pink);font-style:normal}
+.term-b{font-family:var(--mono);font-size:.8rem;line-height:1.6;padding:14px 18px;height:250px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.term-b .cmd{color:#c4b5fd}
+.term-b .cmd::before{content:"> ";color:var(--green)}
+.term-b .out{color:#a7f3a0;white-space:pre-wrap;margin-bottom:8px}
+.term-b .out a{color:#7dd3fc;text-decoration:underline}
+.term-b .err{color:#fca5a5;margin-bottom:8px}
+.term-in{display:flex;align-items:center;gap:8px;padding:0 18px 16px;font-family:var(--mono);font-size:.82rem}
+.term-in span{color:var(--green)}
+.term-in input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:var(--green)}
 
-        .cv-sidebar p {
-            font-size: 0.9rem;
-            line-height: 1.65;
-            margin: 0 0 14px;
-            color: var(--text-color);
-        }
+.cta-card{position:relative;overflow:hidden;padding:26px 22px;min-height:150px;display:flex;align-items:center;justify-content:flex-end}
+.globe{position:absolute;left:-40px;top:50%;transform:translateY(-50%);width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#7cc4ff 0%,#2b6cd6 25%,#0d2b6b 55%,#040b22 75%);
+  box-shadow:inset -30px -20px 60px rgba(0,0,0,.8),0 0 40px rgba(90,160,255,.45),0 0 0 2px rgba(140,190,255,.25)}
+.globe::before{content:"";position:absolute;inset:0;border-radius:50%;background:
+  radial-gradient(2px 2px at 30% 40%,#ffd27a,transparent),radial-gradient(2px 2px at 42% 52%,#ffd27a,transparent),radial-gradient(1.5px 1.5px at 55% 35%,#ffd27a,transparent),radial-gradient(2px 2px at 48% 62%,#ffd27a,transparent),radial-gradient(1.5px 1.5px at 62% 48%,#ffd27a,transparent),radial-gradient(1.5px 1.5px at 36% 66%,#ffd27a,transparent),radial-gradient(2px 2px at 25% 55%,#ffd27a,transparent);
+  animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta-card .txt{position:relative;max-width:170px}
+.cta-card h4{margin:0 0 14px;font-size:1rem;line-height:1.35}
+.btn-sm{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);font-size:.76rem;font-weight:600;background:rgba(0,0,0,.35);transition:.2s}
+.btn-sm:hover{background:rgba(255,255,255,.12)}
 
-        .cv-highlights {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid var(--card-border);
-        }
+/* ---------- ABOUT ---------- */
+section.block{padding:90px 0 0}
+.about{display:grid;grid-template-columns:320px 1fr;gap:34px;padding:34px}
+.about-photo{position:relative;align-self:start}
+.about-photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:1px solid var(--line-2)}
+.about-photo::before{content:"";position:absolute;inset:-2px;border-radius:22px;background:var(--grad);z-index:-1;filter:blur(18px);opacity:.45}
+.about h3{margin:0 0 4px;font-size:1.6rem}
+.about .role{color:var(--orange);font-weight:600;font-size:.88rem;margin-bottom:18px;display:block}
+.about p{color:#d6d0ee;line-height:1.75;font-size:.95rem;margin:0 0 14px}
+.about strong{color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{font-size:.76rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,154,60,.1);color:#ffc99a;border:1px solid rgba(255,154,60,.25)}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:.2s}
+.socials a:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 
-        .cv-badge {
-            background: var(--badge-bg);
-            color: var(--accent-color);
-            padding: 4px 10px;
-            border-radius: 14px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill{padding:22px}
+.skill .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(139,92,246,.15);color:#c4b5fd;margin-bottom:14px;font-size:1.1rem}
+.skill h4{margin:0 0 6px;font-size:1rem}
+.skill p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.55}
 
-        .container { 
-            width: 100%;
-            box-sizing: border-box;
-            background: var(--container-bg); 
-            padding: 40px; 
-            border-radius: 20px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
-            text-align: center; 
-            position: relative; 
-        }
+/* ---------- FOOTER ---------- */
+footer{margin-top:90px;border-top:1px solid var(--line);background:rgba(6,5,18,.7)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px;flex-wrap:wrap}
+footer .left{display:flex;align-items:center;gap:26px;font-size:.8rem;color:var(--dim)}
+footer .brand{font-size:1rem}
+footer .icons{display:flex;gap:20px;font-size:1.05rem}
+footer .icons a{opacity:.8;transition:.2s}
+footer .icons a:hover{opacity:1;color:var(--amber)}
 
-        .profile-img { 
-            width: 180px; 
-            height: 180px; 
-            border-radius: 50%; 
-            object-fit: cover; 
-            border: 5px solid var(--container-bg); 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
-            margin-bottom: 20px; 
-        }
-        
-        h1 { font-size: 2.5rem; margin: 10px 0; color: var(--header-color); }
-        .subtitle { font-size: 1.2rem; color: var(--subtitle-color); margin-bottom: 30px; }
+/* ---------- LAB MODAL ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(5,4,15,.7);backdrop-filter:blur(8px);padding:20px}
+.modal.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.modal-box{width:min(760px,100%);max-height:90vh;overflow:auto;background:linear-gradient(160deg,#1b1540,#0f0c26);border:1px solid var(--line-2);border-radius:22px;position:relative}
+.modal-head{display:flex;gap:20px;align-items:center;padding:26px 28px;border-bottom:1px solid var(--line)}
+.modal-head img,.modal-head .ph{width:72px;height:72px;border-radius:18px;object-fit:cover;flex:none}
+.modal-head h3{margin:0 0 4px;font-size:1.5rem}
+.modal-head p{margin:0;color:var(--muted);font-size:.88rem}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-size:1rem}
+.modal-body{padding:24px 28px 28px;display:grid;gap:22px}
+.modal-body h5{margin:0 0 10px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.arch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.arch div{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.82rem}
+.arch i{color:var(--dim);font-size:.75rem}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;font-size:.88rem;color:#d6d0ee;line-height:1.5}
+.steps li b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(124,240,106,.15);color:var(--green);font-size:.72rem}
 
-        .social-container { display: flex; justify-content: center; align-items: stretch; margin: 40px 0; gap: 20px; flex-wrap: wrap; }
-        .social-card { flex: 1; min-width: 180px; padding: 25px; border: 1px solid var(--card-border); border-radius: 15px; transition: 0.3s; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .social-card:hover { transform: translateY(-5px); box-shadow: var(--card-hover-shadow); background-color: rgba(0,0,0,0.02); }
-        .social-card i { font-size: 3rem; margin-bottom: 15px; }
+.mail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line-2);font-family:var(--mono);font-size:.9rem;word-break:break-all}
+.mail-row .btn-sm{flex:none;cursor:pointer;color:#fff;font-family:inherit}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.86rem;font-weight:600;transition:.2s}
+.c-item:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.c-item i{width:18px;text-align:center;color:var(--amber)}
 
-        .projects-grid {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
 
-        .project-card { 
-            width: 150px;
-            padding: 20px; 
-            border: 1px solid var(--card-border); 
-            border-radius: 15px; 
-            transition: 0.3s; 
-            text-decoration: none; 
-            color: inherit; 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .project-card:hover { transform: translateY(-5px); box-shadow: var(--card-hover-shadow); }
-        .project-card img { width: 90px; height: 90px; border-radius: 15px; display: block; margin: 0 auto 10px; object-fit: cover; }
-        .project-card p { margin: 5px 0 0; font-weight: 600; }
-        .project-tag { font-size: 0.75rem; color: var(--subtitle-color); margin-top: 4px; }
+/* scene animation */
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.cloud-a{animation:drift 30s ease-in-out infinite alternate}
+.cloud-b{animation:drift 45s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{50%{opacity:.25}}
+.stars circle{animation:twinkle 3s ease-in-out infinite}
+.stars circle:nth-child(3n){animation-delay:1s}.stars circle:nth-child(3n+1){animation-delay:2s}
 
-        .skills-section { margin-top: 40px; border-top: 1px solid var(--card-border); padding-top: 30px; }
-        footer { margin-top: auto; padding: 20px; font-size: 0.8rem; color: #999; text-align: center; }
-
-        body.dark-mode { 
-            --bg-color: #121212; 
-            --container-bg: #1e1e1e; 
-            --text-color: #e0e0e0; 
-            --subtitle-color: #aaa; 
-            --card-border: #333; 
-            --header-color: #fff;
-            --badge-bg: rgba(0, 123, 255, 0.2);
-        }
-
-        @media (max-width: 1024px) {
-            .page-layout {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-            .cv-sidebar {
-                position: static;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .container { padding: 25px 20px; }
-            .cv-sidebar { padding: 22px 18px; }
-            h1 { font-size: 2rem; }
-        }
-    </style>
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .board{grid-template-columns:1fr;margin-top:-180px}
+  .quote-card{display:none}
+  .skills{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .menu{display:none;position:absolute;top:76px;left:4%;right:4%;flex-direction:column;gap:4px;padding:14px 18px;background:rgba(14,11,36,.96);border:1px solid var(--line);border-radius:16px}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .nav .btn-ghost{display:none}
+  .projects{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);gap:12px 0}
+  .stat:nth-child(2){border-right:0}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:22px}
+  .timeline::before{display:none}
+  .about{grid-template-columns:1fr;padding:24px}
+  .about-photo{max-width:260px}
+}
+@media (max-width:520px){
+  .hero{min-height:700px}
+  .hero-inner{padding-top:120px}
+  .skills{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  footer .wrap{justify-content:center;height:auto;padding:24px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-    <div class="header-top">
-        <a href="mailto:aliikaya0@outlook.com" class="contact-btn">aliikaya0@outlook.com</a>
-        <button class="mode-toggle" onclick="toggleMode()" id="mode-btn">Karanlık Mod</button>
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="logo.png" alt="AliGorithm logo">AliGorithm<small>.py</small></a>
+    <nav class="menu" id="menu">
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#yetenekler">Yetenekler</a>
+      <a href="#deneyim">Deneyim</a>
+      <a href="https://www.instagram.com/aligorithm.py/?hl=tr" target="_blank" rel="noopener">Blog</a>
+      <a href="#iletisim" data-contact>İletişim</a>
+    </nav>
+    <a href="#hakkimda" class="btn-ghost">CV'yi Görüntüle <i class="fa-solid fa-download"></i></a>
+    <button class="burger" id="burger" aria-label="Menü"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <svg class="hero-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0c0b2a"/>
+        <stop offset=".25" stop-color="#2a1b5c"/>
+        <stop offset=".4" stop-color="#6b2f7d"/>
+        <stop offset=".53" stop-color="#d1536b"/>
+        <stop offset=".61" stop-color="#ff9a4a"/>
+        <stop offset=".67" stop-color="#ffc56a"/>
+        <stop offset=".8" stop-color="#b65a7a"/>
+        <stop offset="1" stop-color="#2b2160"/>
+      </linearGradient>
+      <radialGradient id="sun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880 600) scale(520 300)">
+        <stop offset="0" stop-color="#fff6d0" stop-opacity="1"/>
+        <stop offset=".12" stop-color="#ffd27a" stop-opacity=".95"/>
+        <stop offset=".4" stop-color="#ff8a4a" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#ff5fa2" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="seaCloud" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e98a8f"/>
+        <stop offset=".35" stop-color="#9a5a9e"/>
+        <stop offset="1" stop-color="#2b2160"/>
+      </linearGradient>
+      <linearGradient id="farMtn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6e3d7a"/><stop offset="1" stop-color="#3a2560"/>
+      </linearGradient>
+      <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a1830"/><stop offset=".5" stop-color="#140d22"/><stop offset="1" stop-color="#0b0a1f"/>
+      </linearGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ff9a4a" stop-opacity=".0"/><stop offset=".5" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/>
+      </linearGradient>
+      <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="soft2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g transform="translate(0 -40)">
+    <g class="stars" fill="#fff">
+      <circle cx="120" cy="60" r="1.2"/><circle cx="260" cy="130" r="1"/><circle cx="420" cy="40" r="1.4"/><circle cx="560" cy="110" r="1"/>
+      <circle cx="700" cy="70" r="1.3"/><circle cx="820" cy="150" r=".9"/><circle cx="960" cy="40" r="1.2"/><circle cx="1080" cy="120" r="1"/>
+      <circle cx="1210" cy="60" r="1.5"/><circle cx="1330" cy="140" r="1"/><circle cx="1460" cy="50" r="1.2"/><circle cx="1540" cy="170" r=".9"/>
+      <circle cx="340" cy="200" r=".8"/><circle cx="640" cy="210" r=".8"/><circle cx="1150" cy="220" r=".8"/><circle cx="1400" cy="240" r=".8"/>
+      <circle cx="40" cy="180" r="1"/><circle cx="900" cy="250" r=".7"/>
+    </g>
+    <!-- shooting arc -->
+    <path d="M760 560 C 900 320, 1080 200, 1360 130" fill="none" stroke="url(#arc)" stroke-width="2"/>
+    <circle cx="1360" cy="130" r="3" fill="#fff"/>
+
+    <!-- sun -->
+    <ellipse cx="960" cy="585" rx="560" ry="300" fill="url(#sun)"/>
+    <circle cx="960" cy="578" r="30" fill="#fff8e1"/>
+    <circle cx="960" cy="578" r="60" fill="#ffe7a8" opacity=".35" filter="url(#soft2)"/>
+
+    <!-- high wispy clouds -->
+    <g opacity=".55" filter="url(#soft2)">
+      <ellipse cx="300" cy="390" rx="200" ry="14" fill="#ff8f7a"/>
+      <ellipse cx="560" cy="440" rx="160" ry="10" fill="#ffae7a"/>
+      <ellipse cx="1300" cy="380" rx="240" ry="16" fill="#c95b8f"/>
+      <ellipse cx="1450" cy="300" rx="180" ry="20" fill="#7b3f8f"/>
+      <ellipse cx="1080" cy="460" rx="140" ry="9" fill="#ffc07a"/>
+    </g>
+
+    <!-- far mountains -->
+    <path d="M0 640 L120 590 L210 615 L330 560 L440 610 L560 585 L650 620 L760 600 L860 630 L980 590 L1100 625 L1240 570 L1360 610 L1480 580 L1600 610 L1600 720 L0 720Z" fill="url(#farMtn)" opacity=".85"/>
+    <path d="M1180 640 L1300 520 L1370 560 L1450 490 L1540 560 L1600 540 L1600 720 L1180 720Z" fill="#4a2c6a" opacity=".9"/>
+
+    <!-- cloud sea -->
+    <g class="cloud-a" filter="url(#soft)">
+      <ellipse cx="200" cy="690" rx="320" ry="60" fill="url(#seaCloud)"/>
+      <ellipse cx="620" cy="700" rx="300" ry="55" fill="url(#seaCloud)"/>
+      <ellipse cx="1100" cy="690" rx="360" ry="60" fill="url(#seaCloud)"/>
+      <ellipse cx="1550" cy="700" rx="300" ry="60" fill="url(#seaCloud)"/>
+    </g>
+    <g class="cloud-b" filter="url(#soft)" opacity=".9">
+      <ellipse cx="400" cy="760" rx="380" ry="70" fill="#5a3a86"/>
+      <ellipse cx="950" cy="770" rx="420" ry="70" fill="#4b3380"/>
+      <ellipse cx="1450" cy="760" rx="360" ry="70" fill="#3d2b70"/>
+    </g>
+    <g filter="url(#soft2)" opacity=".7">
+      <ellipse cx="760" cy="655" rx="260" ry="14" fill="#ffc8a0"/>
+      <ellipse cx="1020" cy="665" rx="220" ry="12" fill="#ffb08a"/>
+    </g>
+
+    <!-- foreground peak -->
+    <path d="M820 900 L860 760 L905 735 L930 690 L985 668 L1040 640 L1110 628 L1150 645 L1180 690 L1230 712 L1270 760 L1330 790 L1400 840 L1460 900Z" fill="url(#peak)"/>
+    <path d="M985 668 L1040 640 L1110 628 L1150 645" fill="none" stroke="url(#rim)" stroke-width="3"/>
+    <path d="M700 900 L760 820 L820 800 L860 760 L900 900Z" fill="#120c22"/>
+    <path d="M1400 900 L1450 830 L1520 810 L1600 780 L1600 900Z" fill="#110b20"/>
+    <!-- trees silhouettes -->
+    <g fill="#0d0a1c">
+      <path d="M1268 760 l6 -26 l6 26z"/><path d="M1282 768 l5 -20 l5 20z"/><path d="M1330 792 l7 -30 l7 30z"/><path d="M1346 800 l5 -20 l5 20z"/>
+      <path d="M760 822 l6 -24 l6 24z"/><path d="M778 816 l5 -18 l5 18z"/>
+    </g>
+
+    <!-- hiker -->
+    <g transform="translate(1088 520)" fill="#0d0912">
+      <circle cx="20" cy="8" r="8"/>
+      <path d="M8 18 q12 -4 24 0 l4 40 q-2 6 -8 6 l-16 0 q-6 0 -8 -6z"/>
+      <rect x="26" y="18" width="16" height="34" rx="6"/>
+      <path d="M12 60 l-4 48 l8 0 l6 -44z"/>
+      <path d="M22 60 l10 48 l8 0 l-8 -48z"/>
+      <path d="M8 24 l-6 30 l5 1 l7 -28z"/>
+    </g>
+    <ellipse cx="1110" cy="628" rx="80" ry="6" fill="#ffb35c" opacity=".25" filter="url(#soft2)"/>
+    </g>
+    <rect y="860" width="1600" height="200" fill="#0b0a1f"/>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <span class="pill reveal"><span class="dot"></span>Yazılım Geliştirme <i>•</i> Yapay Zekâ <i>•</i> Teknoloji</span>
+    <h1 class="hero-title reveal">Fikirleri çalışan ürünlere<br>dönüş<span class="grad-text">türüyorum.</span></h1>
+    <p class="hero-sub reveal">Yapay zekâ, yazılım ve inovasyonla teknolojinin geleceğine katkı sağlıyorum.</p>
+    <div class="cta reveal">
+      <a href="#projeler" class="btn-primary">Projelerimi Keşfet <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#iletisim" data-contact class="btn-outline"><i class="fa-regular fa-envelope"></i> Benimle İletişime Geç</a>
+    </div>
+  </div>
+
+  <div class="quote-card reveal">
+    <div class="q1">“</div>
+    Daha iyi bir gelecek için, teknolojiyi kullanmak hepimizin elinde.
+    <small>— Ali Kaya</small>
+    <div class="q2">”</div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<div class="wrap board">
+  <div class="col">
+    <div class="glass stats reveal">
+      <div class="stat"><div class="ic"><i class="fa-regular fa-folder"></i></div><div><b data-count="5">5+</b><span>Tamamlanan Proje</span></div></div>
+      <div class="stat"><div class="ic"><i class="fa-regular fa-star"></i></div><div><b data-count="2">2+</b><span>Araştırma Çalışması</span></div></div>
+      <div class="stat"><div class="ic"><i class="fa-solid fa-user-group"></i></div><div><b data-count="3">3+</b><span>Teknoloji Alanı</span></div></div>
+      <div class="stat"><div class="ic"><i class="fa-solid fa-trophy"></i></div><div><b data-count="100" data-suffix="%">100%</b><span>Merak &amp; Motivasyon</span></div></div>
     </div>
 
-    <div class="banner-container"></div>
+    <div id="projeler" class="reveal">
+      <div class="sec-h"><h2>Öne Çıkan Projeler</h2><a href="https://github.com/aligorithm-py" target="_blank" rel="noopener">Tümünü Gör →</a></div>
+      <div class="projects">
+        <article class="glass pcard" data-project="hydro">
+          <div class="pmedia">
+            <div class="blur" style="background-image:url('hydroai_icon.jpg')"></div>
+            <img class="icon" src="hydroai_icon.jpg" alt="Hydro-AI uygulama ikonu">
+            <span class="ptag">Mobil Uygulama</span>
+          </div>
+          <div class="pbody">
+            <h3>Hydro-AI <i class="fa-solid fa-arrow-right"></i></h3>
+            <p>Baraj doluluk oranlarını ve su kirliliğini uydu ve meteoroloji verileriyle yapay zekâ ile analiz eden çevre teknolojisi projesi.</p>
+            <div class="pfoot"><div class="chips"><span class="chip">Flutter</span><span class="chip">Python</span><span class="chip">Supabase</span></div><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+        </article>
 
-    <div class="page-layout">
-        <aside class="cv-sidebar">
-            <div class="cv-header">
-                <h2>Ali KAYA</h2>
-                <span>Özgeçmiş</span>
-            </div>
+        <article class="glass pcard" data-project="navix">
+          <div class="pmedia">
+            <div class="blur" style="background-image:url('navix_icon.jpeg')"></div>
+            <img class="icon" src="navix_icon.jpeg" alt="NaviX uygulama ikonu">
+            <span class="ptag">Mobil Uygulama</span>
+          </div>
+          <div class="pbody">
+            <h3>NaviX <i class="fa-solid fa-arrow-right"></i></h3>
+            <p>İstanbul odaklı akıllı navigasyon ve park rehberi; ulaşım optimizasyonu uygulaması.</p>
+            <div class="pfoot"><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Maps API</span></div><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+        </article>
 
-            <p>
-                Ben Ali Kaya. İstanbul Nişantaşı Üniversitesi Yazılım Geliştirme Bölümü ikinci sınıf öğrencisiyim. Şair Abay Konanbay Anadolu Lisesi’nden mezun oldum. Yapay zekâ, mobil uygulama geliştirme, büyük dil modeli tabanlı mimariler, görüntü analizi, çevre teknolojileri ve girişimcilik başlıca çalışma ve ilgi alanlarım arasında yer alıyor. Flutter, Dart, Python ve C# başta olmak üzere çeşitli teknolojilerle yapay zekâ ve veri entegrasyonu, harita ve bulut servisleri (Mapbox, TomTom API, Supabase) ile oyun geliştirme üzerine çalışmalar yürütüyorum.
-            </p>
-
-            <p>
-                TÜBİTAK 2209-A araştırma projesi kapsamında yürütücü olarak proje yazımı, literatür taraması ve başvuru süreçlerini üstlendiğim; yemek fotoğraflarından kalori ve makro analizi yapan yapay zekâ destekli fitness ve beslenme asistanı uygulamasını geliştirdim. Bunun yanında İstanbul odaklı akıllı navigasyon ve park rehberi uygulaması olan <strong>Navi X</strong>, mobil uygulama projem <strong>Zirv</strong> ve baraj doluluk oranlarını ile su kirliliğini uydu ve meteoroloji verileriyle analiz eden çevre teknolojisi uygulaması <strong>Hydro-AI</strong> projelerini hayata geçirdim. Google Play Developer ve Apple Developer programları kapsamında mağaza süreçlerini tamamlayarak aktif mobil ürünler yayınladım ve Sorumlu Yapay Zekâya Giriş (Introduction to Responsible AI) sertifikasını aldım.
-            </p>
-
-            <p>
-                Üniversite hayatımda İstanbul Nişantaşı Üniversitesi <strong>AI Hub</strong> bünyesinde ve <strong>Yazılım ve Yapay Zeka Kulübü</strong>’nün Kurucu Başkanı olarak topluluk yönetimi ile teknoloji odaklı projelere liderlik ediyorum. Ayrıca teknik yetkinliklerim doğrultusunda Trendyol, Hepsiburada ve N11 pazaryeri entegrasyonları ile e-fatura otomasyonları gibi e-ticaret sistemleri üzerine çözümler ürettim. Gelecekte yapay zekâ tabanlı ölçeklenebilir yazılım ürünleri geliştirerek gerçek dünya problemlerine çözümler üretmeyi, ulusal teknoloji yarışmalarında çevre ve erişilebilirlik odaklı projelerle yer almayı ve lisans eğitimimin ardından bilgisayar bilimleri veya yazılım mühendisliği alanında uluslararası yüksek lisans çalışmaları yürütmeyi hedefliyorum.
-            </p>
-
-            <div class="cv-highlights">
-                <span class="cv-badge">Flutter & Dart</span>
-                <span class="cv-badge">Python & C#</span>
-                <span class="cv-badge">LLM & Görüntü Analizi</span>
-                <span class="cv-badge">Supabase</span>
-                <span class="cv-badge">Mapbox & TomTom API</span>
-                <span class="cv-badge">TÜBİTAK 2209-A</span>
-                <span class="cv-badge">Zirv</span>
-            </div>
-        </aside>
-
-        <main class="container">
-            <img src="resimali.jpg" alt="Ali Kaya" class="profile-img">
-            <h1>Ali Kaya</h1>
-            <p class="subtitle">Yazılım Geliştirme Öğrencisi | Nişantaşı Üniversitesi | İstanbul, TR</p>
-
-            <div class="social-container">
-                <a href="https://www.instagram.com/aligorithm.py/?hl=tr" target="_blank" class="social-card"><i class="fab fa-instagram" style="color:#E1306C"></i><h3>Instagram</h3></a>
-                <a href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank" class="social-card"><i class="fab fa-linkedin" style="color:#0077b5"></i><h3>LinkedIn</h3></a>
-                <a href="https://github.com/aligorithm-py" target="_blank" class="social-card"><i class="fab fa-github"></i><h3>GitHub</h3></a>
-            </div>
-
-            <div class="skills-section">
-                <h2>Yetenekler</h2>
-                <p>Python, Flutter, API Geliştirme, Veri Yapıları</p>
-                
-                <h2 style="margin-top:40px;">Projelerim</h2>
-                <div class="projects-grid">
-                    <a href="https://play.google.com/store/apps/details?id=com.aligorithm.ecoroute&hl=tr" target="_blank" class="project-card">
-                        <img src="navix_icon.jpeg" alt="NaviX">
-                        <p>NaviX</p>
-                    </a>
-                    <div class="project-card">
-                        <img src="zirv_icon.png" alt="Zirv">
-                        <p>Zirv</p>
-                        <span class="project-tag">Mobil Uygulama</span>
-                    </div>
-                </div>
-            </div>
-        </main>
+        <article class="glass pcard" data-project="zirv">
+          <div class="pmedia">
+            <div class="blur" style="background-image:url('zirv_icon.png')"></div>
+            <img class="icon" src="zirv_icon.png" alt="Zirv uygulama ikonu">
+            <span class="ptag">Mobil Uygulama</span>
+          </div>
+          <div class="pbody">
+            <h3>Zirv <i class="fa-solid fa-arrow-right"></i></h3>
+            <p>Flutter ile geliştirdiğim, veri kalıcılığı ve bulut desteğine sahip mobil uygulama projem.</p>
+            <div class="pfoot"><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Supabase</span></div><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+        </article>
+      </div>
     </div>
 
-    <footer>
-        Telif Hakkı © Ali Kaya - AliGorithm.py | İletişim: aligorithm.py@outlook.com
-    </footer>
+    <div id="deneyim" class="reveal">
+      <div class="sec-h"><h2>Deneyim Yolculuğu</h2></div>
+      <div class="timeline">
+        <div class="tl"><div class="ic"><i class="fa-solid fa-graduation-cap"></i></div><div><b>2024</b><span>Üniversiteye Başlangıç</span></div></div>
+        <div class="tl"><div class="ic"><i class="fa-solid fa-laptop-code"></i></div><div><b>2025</b><span>Yazılım Geliştirme Bölümünde Eğitim</span></div></div>
+        <div class="tl"><div class="ic"><i class="fa-solid fa-users"></i></div><div><b>2026</b><span>Yazılım ve Yapay Zekâ Kulübü Başkanlığı</span></div></div>
+        <div class="tl"><div class="ic"><i class="fa-solid fa-rocket"></i></div><div><b>Gelecek</b><span>Daha Büyük Projeler</span></div></div>
+      </div>
+    </div>
+  </div>
 
-    <script>
-        function toggleMode() {
-            const body = document.body;
-            body.classList.toggle('dark-mode');
-            const btn = document.getElementById('mode-btn');
-            if (body.classList.contains('dark-mode')) {
-                btn.innerText = 'Aydınlık Mod';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                btn.innerText = 'Karanlık Mod';
-                localStorage.setItem('theme', 'light');
-            }
-        }
-        if (localStorage.getItem('theme') === 'dark') {
-            document.body.classList.add('dark-mode');
-            document.getElementById('mode-btn').innerText = 'Aydınlık Mod';
-        }
-    </script>
+  <aside class="col">
+    <div class="glass panel reveal" id="yetenekler-mini">
+      <div class="sec-h" style="margin-top:0"><h2 style="font-size:1.02rem">Teknolojilerim</h2><a href="#yetenekler">Tümünü Gör →</a></div>
+      <div class="tech">
+        <div class="t" data-tip="Flutter"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter"></div>
+        <div class="t" data-tip="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"></div>
+        <div class="t" data-tip="C#"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C#"></div>
+        <div class="t" data-tip="Supabase"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="Supabase"></div>
+        <div class="t" data-tip="GitHub"><a href="https://github.com/aligorithm-py" target="_blank" rel="noopener"><i class="fa-brands fa-github" style="font-size:30px"></i></a></div>
+      </div>
+      <div class="gh-live"><span class="live">GitHub canlı</span><span><b id="gh-repos">–</b> repo · <b id="gh-followers">–</b> takipçi</span></div>
+    </div>
+
+    <div class="glass term reveal">
+      <div class="term-h"><b>Terminal</b><small>Komutlar: <em>help</em></small></div>
+      <div class="term-b" id="termOut"></div>
+      <label class="term-in"><span>&gt;</span><input id="termIn" autocomplete="off" spellcheck="false" placeholder="komut yazın…" aria-label="Terminal komutu"></label>
+    </div>
+
+    <div class="glass cta-card reveal" id="iletisim">
+      <div class="globe"></div>
+      <div class="txt">
+        <h4>Birlikte daha fazlasını başarabiliriz.</h4>
+        <a class="btn-sm" href="#iletisim" data-contact>İletişime Geç <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ABOUT -->
+<section class="block wrap" id="hakkimda">
+  <div class="sec-h reveal"><h2>Hakkımda</h2></div>
+  <div class="glass about reveal">
+    <div class="about-photo"><img src="resimali.jpg" alt="Ali Kaya"></div>
+    <div>
+      <h3>Ali KAYA</h3>
+      <span class="role">Yazılım Geliştirme Öğrencisi · Nişantaşı Üniversitesi · İstanbul, TR</span>
+      <p>Ben Ali Kaya. İstanbul Nişantaşı Üniversitesi Yazılım Geliştirme Bölümü ikinci sınıf öğrencisiyim. Şair Abay Konanbay Anadolu Lisesi’nden mezun oldum. Yapay zekâ, mobil uygulama geliştirme, büyük dil modeli tabanlı mimariler, görüntü analizi, çevre teknolojileri ve girişimcilik başlıca çalışma ve ilgi alanlarım arasında yer alıyor. Flutter, Dart, Python ve C# başta olmak üzere çeşitli teknolojilerle yapay zekâ ve veri entegrasyonu, harita ve bulut servisleri (Mapbox, TomTom API, Supabase) ile oyun geliştirme üzerine çalışmalar yürütüyorum.</p>
+      <p>TÜBİTAK 2209-A araştırma projesi kapsamında yürütücü olarak proje yazımı, literatür taraması ve başvuru süreçlerini üstlendiğim; yemek fotoğraflarından kalori ve makro analizi yapan yapay zekâ destekli fitness ve beslenme asistanı uygulamasını geliştirdim. Bunun yanında İstanbul odaklı akıllı navigasyon ve park rehberi uygulaması olan <strong>Navi X</strong>, mobil uygulama projem <strong>Zirv</strong> ve baraj doluluk oranlarını ile su kirliliğini uydu ve meteoroloji verileriyle analiz eden çevre teknolojisi uygulaması <strong>Hydro-AI</strong> projelerini hayata geçirdim. Google Play Developer ve Apple Developer programları kapsamında mağaza süreçlerini tamamlayarak aktif mobil ürünler yayınladım ve Sorumlu Yapay Zekâya Giriş (Introduction to Responsible AI) sertifikasını aldım.</p>
+      <p>Üniversite hayatımda İstanbul Nişantaşı Üniversitesi <strong>AI Hub</strong> bünyesinde ve <strong>Yazılım ve Yapay Zeka Kulübü</strong>’nün Kurucu Başkanı olarak topluluk yönetimi ile teknoloji odaklı projelere liderlik ediyorum. Ayrıca teknik yetkinliklerim doğrultusunda Trendyol, Hepsiburada ve N11 pazaryeri entegrasyonları ile e-fatura otomasyonları gibi e-ticaret sistemleri üzerine çözümler ürettim. Gelecekte yapay zekâ tabanlı ölçeklenebilir yazılım ürünleri geliştirerek gerçek dünya problemlerine çözümler üretmeyi, ulusal teknoloji yarışmalarında çevre ve erişilebilirlik odaklı projelerle yer almayı ve lisans eğitimimin ardından bilgisayar bilimleri veya yazılım mühendisliği alanında uluslararası yüksek lisans çalışmaları yürütmeyi hedefliyorum.</p>
+      <div class="badges">
+        <span>Flutter &amp; Dart</span><span>Python &amp; C#</span><span>LLM &amp; Görüntü Analizi</span><span>Supabase</span><span>Mapbox &amp; TomTom API</span><span>TÜBİTAK 2209-A</span><span>Zirv</span>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/aligorithm.py/?hl=tr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/aligorithm-py" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#iletisim" data-contact aria-label="E-posta"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="block wrap" id="yetenekler">
+  <div class="sec-h reveal"><h2>Dijital Kimlik</h2></div>
+  <div class="skills">
+    <div class="glass skill reveal"><div class="ic"><i class="fa-solid fa-mobile-screen"></i></div><h4>Mobil Geliştirme</h4><p>Flutter &amp; Dart ile Google Play ve App Store'da yayınlanan uygulamalar.</p></div>
+    <div class="glass skill reveal"><div class="ic"><i class="fa-solid fa-brain"></i></div><h4>Yapay Zekâ</h4><p>LLM tabanlı mimariler, görüntü analizi ve sorumlu yapay zekâ.</p></div>
+    <div class="glass skill reveal"><div class="ic"><i class="fa-solid fa-map-location-dot"></i></div><h4>Harita &amp; Bulut</h4><p>Mapbox, TomTom API ve Supabase ile veri ve konum servisleri.</p></div>
+    <div class="glass skill reveal"><div class="ic"><i class="fa-solid fa-cart-shopping"></i></div><h4>E-Ticaret Sistemleri</h4><p>Trendyol, Hepsiburada, N11 entegrasyonları ve e-fatura otomasyonu.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="left"><a href="#top" class="brand"><img src="logo.png" alt="">AliGorithm<small>.py</small></a><span>© <span id="yr">2026</span> Ali Kaya. Tüm hakları saklıdır.</span></div>
+    <div class="icons">
+      <a href="https://github.com/aligorithm-py" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/aligorithm.py/?hl=tr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#iletisim" data-contact aria-label="E-posta"><i class="fa-regular fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="modal-box" style="width:min(480px,100%)">
+    <button class="modal-close" data-close aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-body">
+      <div><h3 id="cTitle" style="margin:0 0 6px;font-size:1.4rem">Benimle iletişime geç</h3>
+      <p style="margin:0;color:var(--muted);font-size:.9rem">Proje, iş birliği ya da sadece merhaba demek için yazabilirsin.</p></div>
+      <div class="mail-row"><span id="mailAddr">aliikaya0@outlook.com</span><button class="btn-sm" id="copyMail" type="button"><i class="fa-regular fa-copy"></i> Kopyala</button></div>
+      <div class="c-grid">
+        <a class="c-item" href="https://mail.google.com/mail/?view=cm&fs=1&to=aliikaya0@outlook.com" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i>Gmail ile yaz</a>
+        <a class="c-item" href="https://outlook.live.com/mail/0/deeplink/compose?to=aliikaya0@outlook.com" target="_blank" rel="noopener"><i class="fa-brands fa-microsoft"></i>Outlook ile yaz</a>
+        <a class="c-item" href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
+        <a class="c-item" href="https://www.instagram.com/aligorithm.py/?hl=tr" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a>
+      </div>
+      <a class="btn-primary" style="justify-content:center" href="mailto:aliikaya0@outlook.com"><i class="fa-regular fa-envelope"></i> E-posta uygulamasında aç</a>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT LAB MODAL -->
+<div class="modal" id="lab" role="dialog" aria-modal="true" aria-labelledby="labTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="labClose" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-head" id="labHead"></div>
+    <div class="modal-body" id="labBody"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const PROJECTS = {
+  hydro:{
+    name:'Hydro-AI', img:'hydroai_icon.jpg', tag:'Çevre Teknolojisi · Mobil Uygulama',
+    desc:'Baraj doluluk oranlarını ve su kirliliğini uydu ve meteoroloji verileriyle analiz eden çevre teknolojisi uygulaması.',
+    tech:['Flutter','Python','Supabase','Uydu Verisi','Meteoroloji API'],
+    arch:['Uydu & meteoroloji verisi','Python analiz servisi','Supabase','Flutter uygulama'],
+    steps:['Açık uydu ve meteoroloji kaynaklarından veri toplama','Python ile su seviyesi ve kirlilik göstergelerinin analizi','Sonuçların Supabase üzerinde saklanması','Flutter arayüzünde harita ve grafiklerle sunum'],
+    link:null
+  },
+  navix:{
+    name:'NaviX', img:'navix_icon.jpeg', tag:'Navigasyon · Mobil Uygulama',
+    desc:'İstanbul odaklı akıllı navigasyon ve park rehberi uygulaması.',
+    tech:['Flutter','Dart','Mapbox','TomTom API'],
+    arch:['Konum & trafik verisi','TomTom / Mapbox API','Rota & park mantığı','Flutter uygulama'],
+    steps:['Harita ve trafik servislerinin entegrasyonu','Park noktaları ve rota optimizasyonu','Google Play mağaza yayını'],
+    link:'https://play.google.com/store/apps/details?id=com.aligorithm.ecoroute&hl=tr'
+  },
+  zirv:{
+    name:'Zirv', img:'zirv_icon.png', tag:'Mobil Uygulama',
+    desc:'Mobil uygulama projem Zirv.',
+    tech:['Flutter','Dart','Supabase'],
+    arch:['Kullanıcı arayüzü','Uygulama mantığı','Veri kalıcılığı','Bulut senkronizasyonu'],
+    steps:['Fikir ve tasarım','Flutter ile geliştirme','Veri kalıcılığı katmanı','Mağaza yayın süreci'],
+    link:null
+  }
+};
+
+/* ---------- hero scene focus on small screens ---------- */
+const scene=document.querySelector('.hero-scene');
+const fitScene=()=>scene.setAttribute('preserveAspectRatio',innerWidth<700?'xMaxYMin slice':'xMidYMin slice');
+fitScene();addEventListener('resize',fitScene);
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
+document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%6*70,300)+'ms';io.observe(el)});
+function countUp(el){const n=+el.dataset.count,suf=el.dataset.suffix||'+';let t0=null;
+  const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* ---------- github live ---------- */
+fetch('https://api.github.com/users/aligorithm-py').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+  document.getElementById('gh-repos').textContent=d.public_repos;document.getElementById('gh-followers').textContent=d.followers}).catch(()=>{});
+
+/* ---------- project lab ---------- */
+const lab=document.getElementById('lab');
+function openLab(key){const p=PROJECTS[key];if(!p)return;
+  document.getElementById('labHead').innerHTML=(p.img?`<img src="${p.img}" alt="">`:`<div class="ph" style="background:linear-gradient(135deg,#2f6f8f,#ffb36b);display:grid;place-items:center;font-size:1.8rem"><i class="fa-solid fa-water"></i></div>`)+
+    `<div><h3 id="labTitle">${p.name} · Proje Laboratuvarı</h3><p>${p.tag}</p></div>`;
+  document.getElementById('labBody').innerHTML=
+    `<div><h5>Proje</h5><p style="margin:0;color:#d6d0ee;line-height:1.6">${p.desc}</p></div>`+
+    `<div><h5>Teknik Mimari</h5><div class="arch">${p.arch.map(a=>`<div>${a}</div>`).join('<i class="fa-solid fa-arrow-right"></i>')}</div></div>`+
+    `<div><h5>Kullanılan Teknolojiler</h5><div class="chips">${p.tech.map(t=>`<span class="chip" style="font-size:.78rem;padding:6px 12px">${t}</span>`).join('')}</div></div>`+
+    `<div><h5>Gelişim Süreci</h5><ol class="steps">${p.steps.map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join('')}</ol></div>`+
+    (p.link?`<div><a class="btn-primary" href="${p.link}" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play'de Aç</a></div>`:'');
+  lab.classList.add('open');document.body.style.overflow='hidden'}
+function closeLab(){lab.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('[data-project]').forEach(c=>c.addEventListener('click',()=>openLab(c.dataset.project)));
+document.getElementById('labClose').onclick=closeLab;
+lab.addEventListener('click',e=>{if(e.target===lab)closeLab()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLab()});
+
+/* ---------- contact modal ---------- */
+const contact=document.getElementById('contact');
+function openContact(e){if(e)e.preventDefault();closeLab();contact.classList.add('open');document.body.style.overflow='hidden';document.getElementById('menu').classList.remove('open')}
+function closeContact(){contact.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('[data-contact]').forEach(a=>a.addEventListener('click',openContact));
+contact.querySelector('[data-close]').onclick=closeContact;
+contact.addEventListener('click',e=>{if(e.target===contact)closeContact()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeContact()});
+document.getElementById('copyMail').onclick=async function(){const t=document.getElementById('mailAddr').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('mailAddr'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy')}
+  this.innerHTML='<i class="fa-solid fa-check"></i> Kopyalandı';setTimeout(()=>this.innerHTML='<i class="fa-regular fa-copy"></i> Kopyala',1800)};
+
+/* ---------- terminal ---------- */
+const out=document.getElementById('termOut'),inp=document.getElementById('termIn');
+const hist=[];let hi=0;
+function line(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;out.appendChild(d);out.scrollTop=out.scrollHeight}
+const CMDS={
+  help:()=>'Komutlar:\n  whoami       → ben kimim\n  ne-yapiyorum → şu an ne üzerinde çalışıyorum\n  projeler     → projelerimi listele\n  open <ad>    → proje laboratuvarını aç (hydro, navix, zirv)\n  yetenekler   → teknolojilerim\n  zaman        → gelişim zaman çizelgesi\n  iletisim     → bana ulaş\n  github       → GitHub profilim\n  clear        → ekranı temizle',
+  whoami:()=>'Ali Kaya\nYazılım Geliştirme öğrencisi · Nişantaşı Üniversitesi\nYazılım ve Yapay Zekâ Kulübü Kurucu Başkanı',
+  'ne-yapiyorum':()=>'Yazılım geliştiriyorum,\ngeleceği inşa ediyorum.',
+  projeler:()=>'• Hydro-AI  — çevre teknolojisi, su analizi\n• NaviX     — akıllı navigasyon & park rehberi\n• Zirv      — mobil uygulama\n\nDetay için: open hydro | open navix | open zirv',
+  projects:()=>CMDS.projeler(),
+  yetenekler:()=>'Flutter · Dart · Python · C#\nSupabase · Mapbox · TomTom API\nLLM · Görüntü Analizi · E-ticaret entegrasyonları',
+  zaman:()=>'2024    Üniversiteye başlangıç\n2025    Yazılım Geliştirme Bölümünde eğitim\n2026    Yazılım ve Yapay Zekâ Kulübü Başkanlığı\nGelecek Daha büyük projeler 🚀',
+  iletisim:()=>'E-posta: <a href="mailto:aliikaya0@outlook.com">aliikaya0@outlook.com</a>\nLinkedIn: <a href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank">ali-kaya</a>\nInstagram: <a href="https://www.instagram.com/aligorithm.py/" target="_blank">@aligorithm.py</a>',
+  github:()=>'<a href="https://github.com/aligorithm-py" target="_blank">github.com/aligorithm-py</a>',
+  sudo:()=>'Bu siteyi sadece Ali yönetebilir 😄',
+};
+function run(raw){const c=raw.trim();if(!c)return;line('cmd',c.replace(/</g,'&lt;'));hist.push(c);hi=hist.length;
+  const [name,...args]=c.toLowerCase().split(/\s+/);
+  if(name==='clear'){out.innerHTML='';return}
+  if(name==='iletisim'||name==='contact'){line('out',CMDS.iletisim());openContact();return}
+  if(name==='open'){const k=(args[0]||'').replace('-ai','').replace('hydroai','hydro');if(PROJECTS[k]){line('out',`${PROJECTS[k].name} laboratuvarı açılıyor…`);openLab(k)}else line('err','Kullanım: open hydro | navix | zirv');return}
+  if(name==='/projects'||name==='/projeler'){line('out',CMDS.projeler());return}
+  const f=CMDS[name];f?line('out',f()):line('err',`'${name.replace(/</g,'&lt;')}' bulunamadı. 'help' yazın.`)}
+inp.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){run(inp.value);inp.value=''}
+  else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi]}e.preventDefault()}
+  else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=''}e.preventDefault()}
+});
+/* intro sequence like the mockup */
+(async()=>{const seq=['whoami','ne-yapiyorum','projeler'];const w=ms=>new Promise(r=>setTimeout(r,ms));
+  await w(900);for(const s of seq){line('cmd',s);line('out',CMDS[s]());await w(500)}
+  line('out','Projelerimi görmek için\n/ projects yazın.');})();
+</script>
 </body>
 </html>
