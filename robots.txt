@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alikaya.dev/sitemap.xml
