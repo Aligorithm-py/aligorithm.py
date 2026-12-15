@@ -260,7 +260,18 @@ function start() {
     target = clamp(-r.top / Math.max(1, r.height - innerHeight));
   };
   addEventListener('scroll', readScroll, { passive: true });
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } }, { passive: true });
+
+  /* touch: drag sideways on the scene to look around (vertical swipe still scrolls the page) */
+  let yaw = 0, yawTarget = 0, drag = null;
+  const stage = intro.querySelector('.io-stage');
+  stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') drag = { x: e.clientX, y0: yawTarget }; }, { passive: true });
+  stage.addEventListener('pointermove', e => {
+    if (!drag || e.pointerType === 'mouse') return;
+    yawTarget = clamp(drag.y0 - (e.clientX - drag.x) / innerWidth * 2.2, -1, 1);
+  }, { passive: true });
+  const endDrag = () => { drag = null; };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(intro);
 
   const resize = () => {
@@ -276,6 +287,12 @@ function start() {
     prog += (target - prog) * (reduce ? 1 : 0.075);
     const p = prog;
     posCurve.getPointAt(p, tmp); tgtCurve.getPointAt(p, look);
+    if (!drag) yawTarget *= 0.985;               // slowly return to the path's view after letting go
+    yaw += (yawTarget - yaw) * 0.12;
+    if (yaw) {                                    // turn the view around the camera (left/right)
+      const dx = look.x - tmp.x, dz = look.z - tmp.z, a = yaw * 1.1, c = Math.cos(a), s = Math.sin(a);
+      look.x = tmp.x + dx * c - dz * s; look.z = tmp.z + dx * s + dz * c;
+    }
     tmp.x += Math.sin(t * 0.35) * 0.08 + mx * 0.35; tmp.y += Math.sin(t * 0.5) * 0.04 - my * 0.2;
     if (camera.aspect < 1) tmp.z += (1 - camera.aspect) * 4.5 * seg(p, 0.6, 1); // portrait: step back so the sign fits
     camera.position.copy(tmp); camera.lookAt(look);

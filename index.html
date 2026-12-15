@@ -255,8 +255,8 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
 .stars circle:nth-child(3n){animation-delay:1s}.stars circle:nth-child(3n+1){animation-delay:2s}
 
 /* ---------- INTRO: AliGorithm Office ---------- */
-#intro{position:relative;height:420vh;background:#0a0918}
-.io-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 60% 40%,#2a2360 0%,#120f2e 55%,#0a0918 100%)}
+#intro{position:relative;height:420vh;height:420svh;background:#0a0918}
+.io-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;background:radial-gradient(120% 90% at 60% 40%,#2a2360 0%,#120f2e 55%,#0a0918 100%)}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
 #intro.ready #introCanvas{opacity:1}
 .io-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,9,24,.55) 0%,rgba(10,9,24,0) 22%,rgba(10,9,24,0) 70%,rgba(10,9,24,.75) 100%),radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(6,5,16,.55) 100%)}
@@ -348,7 +348,14 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
   .io-ghost{font-size:40vw}
   .io-skip{top:88px;bottom:auto}
   .io-end{bottom:9vh}
+  #intro{height:320vh;height:320svh}
 }
+@media (hover:none) and (pointer:coarse){
+  .io-hint .mouse{display:none}
+  .io-hint .txt-desk{display:none}
+  .io-hint{width:88%;text-align:center;line-height:1.5}
+}
+@media not ((hover:none) and (pointer:coarse)){.io-hint .txt-touch{display:none}}
 @media (max-width:520px){
   .hero{min-height:700px}
   .hero-inner{padding-top:120px;padding-bottom:230px}
@@ -393,7 +400,7 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
       <p>Fikirlerin çalışan ürünlere dönüştüğü yer.</p>
       <a href="#top" class="btn-primary">Siteye Gir <i class="fa-solid fa-arrow-down"></i></a>
     </div>
-    <div class="io-hint"><span class="mouse"></span>Kaydırarak ofisi gez</div>
+    <div class="io-hint"><span class="mouse"></span><span class="txt-desk">Kaydırarak ofisi gez</span><span class="txt-touch">Yukarı kaydır: ilerle · Sağa-sola sürükle: etrafa bak</span></div>
     <button class="io-skip" type="button" id="introSkip">Girişi geç <i class="fa-solid fa-forward"></i></button>
     <div class="io-bar"><i></i></div>
   </div>
