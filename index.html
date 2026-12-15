@@ -75,11 +75,11 @@ img{max-width:100%;display:block}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:760px;height:100vh;max-height:900px;overflow:hidden}
+.hero{position:relative;min-height:max(760px,100vh);overflow:hidden}
 .hero-scene{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,rgba(11,10,31,0) 0%,rgba(11,10,31,.7) 65%,var(--bg) 100%);pointer-events:none}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,31,.78) 0%,rgba(11,10,31,.35) 38%,rgba(11,10,31,0) 60%);z-index:1;pointer-events:none}
-.hero-inner{position:relative;z-index:2;padding-top:150px}
+.hero-inner{position:relative;z-index:2;padding-top:150px;padding-bottom:290px}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);font-size:.78rem;color:#e6e1ff;backdrop-filter:blur(6px)}
 .pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 .pill i{font-style:normal;opacity:.5}
@@ -254,9 +254,74 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
 .stars circle{animation:twinkle 3s ease-in-out infinite}
 .stars circle:nth-child(3n){animation-delay:1s}.stars circle:nth-child(3n+1){animation-delay:2s}
 
+/* ---------- INTRO: AliGorithm Office ---------- */
+#intro{position:relative;height:420vh;background:#0a0918}
+.io-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 60% 40%,#2a2360 0%,#120f2e 55%,#0a0918 100%)}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+#intro.ready #introCanvas{opacity:1}
+.io-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,9,24,.55) 0%,rgba(10,9,24,0) 22%,rgba(10,9,24,0) 70%,rgba(10,9,24,.75) 100%),radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(6,5,16,.55) 100%)}
+.io-title{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);white-space:nowrap;font-weight:800;font-size:clamp(2.6rem,10.5vw,11rem);letter-spacing:-.055em;line-height:1;color:rgba(255,255,255,.93);text-shadow:0 8px 60px rgba(120,110,255,.45);pointer-events:none;will-change:transform,opacity}
+.io-title span{font-weight:500;color:rgba(255,255,255,.62)}
+.io-ghost{position:absolute;left:0;top:52%;white-space:nowrap;font-weight:800;font-size:24vw;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.07);-webkit-text-stroke:1px rgba(255,255,255,.28);opacity:0;pointer-events:none;will-change:transform,opacity}
+.io-tag{position:absolute;left:max(4%,calc((100% - 1280px)/2));bottom:11vh;margin:0;font-weight:700;font-size:clamp(1.1rem,1.8vw,1.6rem);line-height:1.15;letter-spacing:-.02em;color:#fff;opacity:0;pointer-events:none}
+.io-tag small{display:block;margin-top:8px;font-weight:500;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b9b2ff}
+.io-end{position:absolute;left:50%;bottom:12vh;text-align:center;text-shadow:0 4px 30px rgba(8,6,24,.9);opacity:0;pointer-events:none;width:min(92%,760px)}
+.io-end h2{margin:0 0 10px;font-size:clamp(2.2rem,6vw,5rem);letter-spacing:-.045em;line-height:1;font-weight:800}
+.io-end h2 span{font-weight:500;color:rgba(255,255,255,.6)}
+.io-end p{margin:0 0 24px;color:#d9d3ff;font-size:1.02rem}
+.io-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#cfc8ff;pointer-events:none}
+.io-hint .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.6);border-radius:12px;position:relative}
+.io-hint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.io-skip{position:absolute;right:max(4%,calc((100% - 1280px)/2));bottom:26px;z-index:3;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(10,8,30,.45);backdrop-filter:blur(8px);color:#fff;font:600 .78rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s}
+.io-skip:hover{background:rgba(255,255,255,.14)}
+.io-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.io-bar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+#intro.no-webgl .io-stage{background:url('banner.jpeg') center/cover}
+#intro.no-webgl .io-title{opacity:1}
+
+/* ---------- 3D PHONE LAB ---------- */
+.lab-box{width:min(1060px,100%);display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);overflow:auto}
+.lab-info{min-width:0;border-left:1px solid var(--line)}
+.phone-stage{position:relative;perspective:1500px;display:grid;place-items:center;min-height:620px;padding:30px 10px;overflow:hidden;
+  background:radial-gradient(60% 50% at 50% 45%,rgba(139,92,246,.35),transparent 70%),radial-gradient(40% 30% at 50% 90%,rgba(255,122,89,.18),transparent 70%)}
+.phone-stage::after{content:"";position:absolute;left:50%;bottom:46px;width:58%;height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);filter:blur(6px);animation:shadowFloat 6s ease-in-out infinite}
+.phone3d{--w:262px;--h:560px;--r:46px;--d:14px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;animation:phoneIn 1.15s cubic-bezier(.16,.84,.24,1) both}
+.phone3d.landscape{--w:min(390px,80vw);--h:calc(var(--w) * .47);--r:30px}
+.phone-float{width:100%;height:100%;transform-style:preserve-3d;animation:floaty 6s ease-in-out infinite}
+.phone-body{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(var(--ry,-18deg)) rotateX(var(--rx,8deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ph-layer{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(135deg,#8d89a8,#3b3850 40%,#24222f 60%,#77738f);transform:translateZ(var(--z))}
+.ph-back{position:absolute;inset:0;border-radius:var(--r);transform:translateZ(calc(var(--d) * -.5)) rotateY(180deg);backface-visibility:hidden;background:linear-gradient(150deg,#2d2752,#15122c 55%,#2b2150);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.ph-back .cam{position:absolute;top:22px;left:22px;width:86px;height:86px;border-radius:26px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.ph-back .logo{position:absolute;left:50%;top:50%;width:54px;transform:translate(-50%,-50%);opacity:.8}
+.ph-front{position:absolute;inset:0;border-radius:var(--r);background:#05040c;transform:translateZ(calc(var(--d) * .5));padding:10px;box-shadow:inset 0 0 0 2px #77738f,inset 0 0 0 4px #0d0c14;backface-visibility:hidden}
+.ph-screen{position:relative;width:100%;height:100%;border-radius:calc(var(--r) - 10px);overflow:hidden;background:#000}
+.ph-screen video,.ph-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%)}
+.ph-island{position:absolute;top:20px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:2}
+.ph-btn{position:absolute;width:4px;border-radius:2px;background:#5f5b78;transform:translateZ(0)}
+@keyframes phoneIn{from{opacity:0;transform:translateY(160px) rotateX(70deg) rotateZ(-14deg) scale(.55)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(-6px) rotateZ(-1deg)}50%{transform:translateY(8px) rotateZ(1deg)}}
+@keyframes shadowFloat{0%,100%{transform:translateX(-50%) scale(.92);opacity:.8}50%{transform:translateX(-50%) scale(1.05);opacity:1}}
+.store-row{display:flex;gap:10px;flex-wrap:wrap}
+/* hydro placeholder screen */
+.hmock{position:absolute;inset:0;padding:46px 16px 16px;background:linear-gradient(180deg,#071c2c,#0b3550 60%,#0f4c6e);color:#e6f6ff;font-size:.72rem;display:flex;flex-direction:column;gap:12px}
+.hmock h6{margin:0;font-size:1.05rem;letter-spacing:-.01em}
+.hmock .card{padding:12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.hmock .big{font-size:1.9rem;font-weight:800;margin:2px 0}
+.hmock .wave{position:relative;height:70px;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.25)}
+.hmock .wave::before,.hmock .wave::after{content:"";position:absolute;left:-50%;width:200%;height:200%;top:42%;border-radius:40%;background:rgba(80,190,255,.45);animation:wv 6s linear infinite}
+.hmock .wave::after{top:50%;background:rgba(40,140,220,.55);animation-duration:9s}
+@keyframes wv{to{transform:rotate(360deg)}}
+.hmock .bars{display:flex;align-items:flex-end;gap:6px;height:54px}
+.hmock .bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#58c6ff,#1e6fa8)}
+.not-orig{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;padding:9px 10px;border-radius:12px;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.02em;background:rgba(10,8,26,.82);border:1px dashed rgba(255,199,90,.7);color:#ffd99a}
+.lab-note{font-size:.78rem;color:var(--dim);margin:-6px 0 0}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1100px){
-  .board{grid-template-columns:1fr;margin-top:-180px}
+  .board{grid-template-columns:1fr;margin-top:-200px}
+  .hero-inner{padding-bottom:240px}
   .quote-card{display:none}
   .skills{grid-template-columns:repeat(2,1fr)}
 }
@@ -272,16 +337,29 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
   .timeline::before{display:none}
   .about{grid-template-columns:1fr;padding:24px}
   .about-photo{max-width:260px}
+  .lab-box{grid-template-columns:1fr}
+  .lab-info{border-left:0;border-top:1px solid var(--line)}
+  .phone-stage{min-height:480px;padding:24px 0 10px}
+  .phone3d{--w:214px;--h:458px;--r:38px}
+  .phone3d.landscape{--w:min(440px,82vw)}
+  .io-tag{bottom:17vh}
+  .io-title{white-space:normal;text-align:center;font-size:17vw;line-height:.92;width:92%}
+  .io-title span{display:block}
+  .io-ghost{font-size:40vw}
+  .io-skip{top:88px;bottom:auto}
+  .io-end{bottom:9vh}
 }
 @media (max-width:520px){
   .hero{min-height:700px}
-  .hero-inner{padding-top:120px}
+  .hero-inner{padding-top:120px;padding-bottom:230px}
   .skills{grid-template-columns:1fr}
   .timeline{grid-template-columns:1fr}
   footer .wrap{justify-content:center;height:auto;padding:24px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="intro.js"></script>
 </head>
 <body>
 
@@ -301,6 +379,25 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
     <button class="burger" id="burger" aria-label="Menü"><i class="fa-solid fa-bars"></i></button>
   </div>
 </header>
+
+<!-- INTRO: AliGorithm Office (3D) -->
+<section id="intro" aria-label="AliGorithm Office giriş sahnesi">
+  <div class="io-stage">
+    <canvas id="introCanvas" aria-hidden="true"></canvas>
+    <div class="io-shade"></div>
+    <h2 class="io-title">AliGorithm <span>Office</span></h2>
+    <div class="io-ghost" aria-hidden="true">AliGorithm Office</div>
+    <p class="io-tag">Akıllı teknoloji,<br>yaratıcı ofis<small>Kod · Tasarım · Yapay Zekâ</small></p>
+    <div class="io-end">
+      <h2>AliGorithm <span>Office</span></h2>
+      <p>Fikirlerin çalışan ürünlere dönüştüğü yer.</p>
+      <a href="#top" class="btn-primary">Siteye Gir <i class="fa-solid fa-arrow-down"></i></a>
+    </div>
+    <div class="io-hint"><span class="mouse"></span>Kaydırarak ofisi gez</div>
+    <button class="io-skip" type="button" id="introSkip">Girişi geç <i class="fa-solid fa-forward"></i></button>
+    <div class="io-bar"><i></i></div>
+  </div>
+</section>
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -492,7 +589,7 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
     <div id="deneyim" class="reveal">
       <div class="sec-h"><h2>Deneyim Yolculuğu</h2></div>
       <div class="timeline">
-        <div class="tl"><div class="ic"><i class="fa-solid fa-graduation-cap"></i></div><div><b>2024</b><span>Üniversiteye Başlangıç</span></div></div>
+        <div class="tl"><div class="ic"><i class="fa-solid fa-graduation-cap"></i></div><div><b>2025</b><span>Üniversiteye Başlangıç</span></div></div>
         <div class="tl"><div class="ic"><i class="fa-solid fa-laptop-code"></i></div><div><b>2025</b><span>Yazılım Geliştirme Bölümünde Eğitim</span></div></div>
         <div class="tl"><div class="ic"><i class="fa-solid fa-users"></i></div><div><b>2026</b><span>Yazılım ve Yapay Zekâ Kulübü Başkanlığı</span></div></div>
         <div class="tl"><div class="ic"><i class="fa-solid fa-rocket"></i></div><div><b>Gelecek</b><span>Daha Büyük Projeler</span></div></div>
@@ -598,10 +695,13 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
 
 <!-- PROJECT LAB MODAL -->
 <div class="modal" id="lab" role="dialog" aria-modal="true" aria-labelledby="labTitle">
-  <div class="modal-box">
-    <button class="modal-close" id="labClose" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
-    <div class="modal-head" id="labHead"></div>
-    <div class="modal-body" id="labBody"></div>
+  <div class="modal-box lab-box">
+    <button class="modal-close" id="labClose" aria-label="Kapat" style="z-index:5"><i class="fa-solid fa-xmark"></i></button>
+    <div class="phone-stage" id="phoneStage"></div>
+    <div class="lab-info">
+      <div class="modal-head" id="labHead"></div>
+      <div class="modal-body" id="labBody"></div>
+    </div>
   </div>
 </div>
 
@@ -614,7 +714,7 @@ const PROJECTS = {
     tech:['Flutter','Python','Supabase','Uydu Verisi','Meteoroloji API'],
     arch:['Uydu & meteoroloji verisi','Python analiz servisi','Supabase','Flutter uygulama'],
     steps:['Açık uydu ve meteoroloji kaynaklarından veri toplama','Python ile su seviyesi ve kirlilik göstergelerinin analizi','Sonuçların Supabase üzerinde saklanması','Flutter arayüzünde harita ve grafiklerle sunum'],
-    link:null
+    screen:{type:'mock'}, links:[]
   },
   navix:{
     name:'NaviX', img:'navix_icon.jpeg', tag:'Navigasyon · Mobil Uygulama',
@@ -622,15 +722,17 @@ const PROJECTS = {
     tech:['Flutter','Dart','Mapbox','TomTom API'],
     arch:['Konum & trafik verisi','TomTom / Mapbox API','Rota & park mantığı','Flutter uygulama'],
     steps:['Harita ve trafik servislerinin entegrasyonu','Park noktaları ve rota optimizasyonu','Google Play mağaza yayını'],
-    link:'https://play.google.com/store/apps/details?id=com.aligorithm.ecoroute&hl=tr'
+    screen:{type:'video',src:'media/navix_demo.mp4',poster:'media/navix_poster.jpg',landscape:true},
+    links:[{href:'https://play.google.com/store/apps/details?id=com.aligorithm.ecoroute&hl=tr',icon:'fa-brands fa-google-play',label:"Google Play'de Aç"}]
   },
   zirv:{
-    name:'Zirv', img:'zirv_icon.png', tag:'Mobil Uygulama',
-    desc:'Mobil uygulama projem Zirv.',
+    name:'ZİRV', img:'zirv_icon.png', tag:'Hedefe Ulaşmanın Yolu · Mobil Uygulama',
+    desc:'Yapay zekâ mentörü Ada ile hedeflerini günlük görevlere bölen; seri, XP ve arena sistemiyle her gün bir adım yukarı taşıyan mobil uygulama.',
     tech:['Flutter','Dart','Supabase'],
     arch:['Kullanıcı arayüzü','Uygulama mantığı','Veri kalıcılığı','Bulut senkronizasyonu'],
     steps:['Fikir ve tasarım','Flutter ile geliştirme','Veri kalıcılığı katmanı','Mağaza yayın süreci'],
-    link:null
+    screen:{type:'video',src:'media/zirv_demo.mp4',poster:'media/zirv_poster.jpg'},
+    links:[{href:'https://apps.apple.com/tr/app/zi-rv-hedefe-ula%C5%9Fman%C4%B1n-yolu/id6846179750?l=tr',icon:'fa-brands fa-apple',label:"App Store'da Aç"}]
   }
 };
 
@@ -653,23 +755,53 @@ document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=M
 function countUp(el){const n=+el.dataset.count,suf=el.dataset.suffix||'+';let t0=null;
   const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
+/* ---------- intro skip ---------- */
+document.getElementById('introSkip').onclick=()=>{const t=document.getElementById('top');scrollTo({top:t.offsetTop,behavior:'auto'})};
+
 /* ---------- github live ---------- */
 fetch('https://api.github.com/users/aligorithm-py').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
   document.getElementById('gh-repos').textContent=d.public_repos;document.getElementById('gh-followers').textContent=d.followers}).catch(()=>{});
 
 /* ---------- project lab ---------- */
 const lab=document.getElementById('lab');
+function phoneHTML(p){
+  const sc=p.screen||{};const land=!!sc.landscape;
+  let screen='';
+  if(sc.type==='video'){
+    screen=`<video src="${sc.src}" poster="${sc.poster||''}" autoplay muted loop playsinline preload="auto"></video>`;
+  }else{
+    screen=`<div class="hmock"><div style="display:flex;justify-content:space-between;opacity:.8"><b>9:41</b><span><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>
+      <h6><i class="fa-solid fa-droplet"></i> Hydro AI</h6>
+      <div class="card"><span style="opacity:.75">Baraj doluluk oranı</span><div class="big">%—</div><div class="wave"></div></div>
+      <div class="card"><span style="opacity:.75">Su kalitesi göstergeleri</span><div class="bars" style="margin-top:8px"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:58%"></i><i style="height:72%"></i></div></div>
+    </div><div class="not-orig"><i class="fa-solid fa-circle-info"></i> Orijinal görsel değildir</div>`;
+  }
+  const layers=Array.from({length:9},(_,i)=>`<i class="ph-layer" style="--z:calc(var(--d) * ${(i/8-.5).toFixed(3)})"></i>`).join('');
+  const island=sc.type==='video'?'':'<span class="ph-island"></span>';
+  return `<div class="phone3d${land?' landscape':''}"><div class="phone-float"><div class="phone-body">${layers}
+    <div class="ph-back"><span class="cam"></span><img class="logo" src="logo.png" alt=""></div>
+    <div class="ph-front"><div class="ph-screen">${island}${screen}</div></div>
+  </div></div></div>`;
+}
+const stage=document.getElementById('phoneStage');
+stage.addEventListener('pointermove',e=>{const b=stage.querySelector('.phone-body');if(!b)return;const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(-18+x*36)+'deg');b.style.setProperty('--rx',(8-y*22)+'deg')});
+stage.addEventListener('pointerleave',()=>{const b=stage.querySelector('.phone-body');if(b){b.style.removeProperty('--ry');b.style.removeProperty('--rx')}});
 function openLab(key){const p=PROJECTS[key];if(!p)return;
-  document.getElementById('labHead').innerHTML=(p.img?`<img src="${p.img}" alt="">`:`<div class="ph" style="background:linear-gradient(135deg,#2f6f8f,#ffb36b);display:grid;place-items:center;font-size:1.8rem"><i class="fa-solid fa-water"></i></div>`)+
+  stage.innerHTML=phoneHTML(p);
+  const v=stage.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}
+  document.getElementById('labHead').innerHTML=(p.img?`<img src="${p.img}" alt="">`:'')+
     `<div><h3 id="labTitle">${p.name} · Proje Laboratuvarı</h3><p>${p.tag}</p></div>`;
   document.getElementById('labBody').innerHTML=
+    (p.screen&&p.screen.type==='mock'?`<p class="lab-note"><i class="fa-solid fa-circle-info"></i> Telefondaki ekran temsilîdir, orijinal uygulama görseli değildir.</p>`:'')+
     `<div><h5>Proje</h5><p style="margin:0;color:#d6d0ee;line-height:1.6">${p.desc}</p></div>`+
     `<div><h5>Teknik Mimari</h5><div class="arch">${p.arch.map(a=>`<div>${a}</div>`).join('<i class="fa-solid fa-arrow-right"></i>')}</div></div>`+
     `<div><h5>Kullanılan Teknolojiler</h5><div class="chips">${p.tech.map(t=>`<span class="chip" style="font-size:.78rem;padding:6px 12px">${t}</span>`).join('')}</div></div>`+
     `<div><h5>Gelişim Süreci</h5><ol class="steps">${p.steps.map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join('')}</ol></div>`+
-    (p.link?`<div><a class="btn-primary" href="${p.link}" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play'de Aç</a></div>`:'');
+    ((p.links||[]).length?`<div class="store-row">${p.links.map(l=>`<a class="btn-primary" href="${l.href}" target="_blank" rel="noopener"><i class="${l.icon}"></i> ${l.label}</a>`).join('')}</div>`:'');
+  lab.querySelector('.lab-box').scrollTop=0;
   lab.classList.add('open');document.body.style.overflow='hidden'}
-function closeLab(){lab.classList.remove('open');document.body.style.overflow=''}
+function closeLab(){if(!lab.classList.contains('open'))return;lab.classList.remove('open');stage.innerHTML='';document.body.style.overflow=''}
 document.querySelectorAll('[data-project]').forEach(c=>c.addEventListener('click',()=>openLab(c.dataset.project)));
 document.getElementById('labClose').onclick=closeLab;
 lab.addEventListener('click',e=>{if(e.target===lab)closeLab()});
@@ -698,7 +830,7 @@ const CMDS={
   projeler:()=>'• Hydro-AI  — çevre teknolojisi, su analizi\n• NaviX     — akıllı navigasyon & park rehberi\n• Zirv      — mobil uygulama\n\nDetay için: open hydro | open navix | open zirv',
   projects:()=>CMDS.projeler(),
   yetenekler:()=>'Flutter · Dart · Python · C#\nSupabase · Mapbox · TomTom API\nLLM · Görüntü Analizi · E-ticaret entegrasyonları',
-  zaman:()=>'2024    Üniversiteye başlangıç\n2025    Yazılım Geliştirme Bölümünde eğitim\n2026    Yazılım ve Yapay Zekâ Kulübü Başkanlığı\nGelecek Daha büyük projeler 🚀',
+  zaman:()=>'2025    Üniversiteye başlangıç\n2025    Yazılım Geliştirme Bölümünde eğitim\n2026    Yazılım ve Yapay Zekâ Kulübü Başkanlığı\nGelecek Daha büyük projeler 🚀',
   iletisim:()=>'E-posta: <a href="mailto:iletisim@alikaya.dev">iletisim@alikaya.dev</a>\nLinkedIn: <a href="https://www.linkedin.com/in/ali-kaya-754a39393/" target="_blank">ali-kaya</a>\nInstagram: <a href="https://www.instagram.com/aligorithm.py/" target="_blank">@aligorithm.py</a>',
   github:()=>'<a href="https://github.com/aligorithm-py" target="_blank">github.com/aligorithm-py</a>',
   sudo:()=>'Bu siteyi sadece Ali yönetebilir 😄',
