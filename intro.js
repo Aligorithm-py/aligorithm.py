@@ -347,16 +347,19 @@ function start() {
 
     composer.render();
   }
-  /* Watch the real frame time; if the device falls below ~48 fps, lower the resolution one step. */
-  let raf = 0, prevTick = 0, sum = 0, n = 0, skip = 30;
+  /* Watch the typical frame time. Lower the resolution only if the device is really slow and it really helps. */
+  let raf = 0, prevTick = 0, skip = 60, before = 0, settled = false;
+  const times = [];
   const watch = now => {
     const d = now - prevTick; prevTick = now;
-    if (d > 200) return;                          // tab was in the background
-    if (skip > 0) { skip--; return; }
-    sum += d; n++;
-    if (n < 45) return;
-    const avg = sum / n; sum = n = 0;
-    if (avg > 21 && quality > 0.45) { quality *= avg > 34 ? 0.7 : 0.85; skip = 15; resize(); }
+    if (settled || d > 200) return;               // done, or the tab was in the background
+    if (skip > 0) { skip--; return; }             // loading hiccups don't count
+    times.push(d);
+    if (times.length < 60) return;
+    const mid = times.sort((a, b) => a - b)[30]; times.length = 0; skip = 20;
+    if (before && mid > before * 0.88) { quality /= 0.78; settled = true; resize(); return; } // no gain: sharp again
+    if (mid <= 23 || quality < 0.5) { settled = mid <= 23 && before > 0; before = 0; return; }
+    before = mid; quality *= 0.78; resize();
   };
   function loop() {
     cancelAnimationFrame(raf); prevTick = performance.now();

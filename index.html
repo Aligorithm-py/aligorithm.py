@@ -36,7 +36,7 @@
 :root{
   --bg:#0b0a1f;
   --bg2:#120f2e;
-  --glass:rgba(22,18,52,.62);
+  --glass:rgba(20,16,47,.88);
   --glass-2:rgba(30,24,66,.55);
   --line:rgba(255,255,255,.09);
   --line-2:rgba(255,255,255,.16);
@@ -61,7 +61,7 @@ img{max-width:100%;display:block}
 
 /* ---------- NAV ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(11,10,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav.scrolled{background:rgba(11,10,31,.93);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
 .brand img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(120,160,255,.35))}
@@ -80,7 +80,7 @@ img{max-width:100%;display:block}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,rgba(11,10,31,0) 0%,rgba(11,10,31,.7) 65%,var(--bg) 100%);pointer-events:none}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,31,.78) 0%,rgba(11,10,31,.35) 38%,rgba(11,10,31,0) 60%);z-index:1;pointer-events:none}
 .hero-inner{position:relative;z-index:2;padding-top:150px;padding-bottom:290px}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);font-size:.78rem;color:#e6e1ff;backdrop-filter:blur(6px)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);font-size:.78rem;color:#e6e1ff}
 .pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 .pill i{font-style:normal;opacity:.5}
 h1.hero-title{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.06;letter-spacing:-.035em;margin:26px 0 22px;font-weight:800;max-width:960px}
@@ -89,7 +89,7 @@ h1.hero-title{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.06;letter-spacing
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .btn-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:var(--grad);color:#1b0f22;font-weight:700;font-size:.92rem;box-shadow:0 10px 30px -8px rgba(255,122,89,.7);transition:transform .2s,box-shadow .2s}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(255,122,89,.85)}
-.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-weight:600;font-size:.92rem;background:rgba(10,8,30,.25);backdrop-filter:blur(6px);transition:.2s}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-weight:600;font-size:.92rem;background:rgba(10,8,30,.38);transition:.2s}
 .btn-vyron{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid #8fa4ff;font-weight:700;font-size:.92rem;color:#fff;background:linear-gradient(100deg,#0b1a55,#3a2f9e);box-shadow:0 10px 30px -10px rgba(80,110,255,.9);transition:transform .2s,box-shadow .2s}
 .btn-vyron:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(110,140,255,1)}
 .btn-vyron img{height:20px;width:auto}
@@ -101,7 +101,7 @@ h1.hero-title{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.06;letter-spacing
 
 /* ---------- MAIN GRID ---------- */
 .board{position:relative;z-index:5;margin-top:-250px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius)}
 .col{display:flex;flex-direction:column;gap:22px;min-width:0}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 8px}
@@ -250,12 +250,10 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
 .reveal.in{opacity:1;transform:none}
 
 /* scene animation */
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}
-.cloud-a{animation:drift 30s ease-in-out infinite alternate}
-.cloud-b{animation:drift 45s ease-in-out infinite alternate-reverse}
 @keyframes twinkle{50%{opacity:.25}}
-.stars circle{animation:twinkle 3s ease-in-out infinite}
-.stars circle:nth-child(3n){animation-delay:1s}.stars circle:nth-child(3n+1){animation-delay:2s}
+.stars{animation:twinkle 3s ease-in-out infinite;will-change:opacity}
+.stars.s1{animation-delay:1s}.stars.s2{animation-delay:2s}
+.dur,.dur *,.dur ::before,.dur ::after{animation-play-state:paused!important}
 
 /* ---------- INTRO: AliGorithm Office ---------- */
 #intro{position:relative;height:420vh;height:420svh;background:#0a0918}
@@ -276,7 +274,7 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
 .io-hint .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.6);border-radius:12px;position:relative}
 .io-hint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.6s ease-in-out infinite}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
-.io-skip{position:absolute;right:max(4%,calc((100% - 1280px)/2));bottom:26px;z-index:3;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(10,8,30,.45);backdrop-filter:blur(8px);color:#fff;font:600 .78rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s}
+.io-skip{position:absolute;right:max(4%,calc((100% - 1280px)/2));bottom:26px;z-index:3;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(10,8,30,.72);color:#fff;font:600 .78rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s}
 .io-skip:hover{background:rgba(255,255,255,.14)}
 .io-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
 .io-bar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
@@ -446,19 +444,11 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
       <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
         <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/>
       </linearGradient>
-      <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-      <filter id="soft2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+      <radialGradient id="dip"><stop offset="0" stop-color="#ffb35c" stop-opacity=".22"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
     </defs>
 
     <rect width="1600" height="900" fill="url(#sky)"/>
     <g transform="translate(0 -40)">
-    <g class="stars" fill="#fff">
-      <circle cx="120" cy="60" r="1.2"/><circle cx="260" cy="130" r="1"/><circle cx="420" cy="40" r="1.4"/><circle cx="560" cy="110" r="1"/>
-      <circle cx="700" cy="70" r="1.3"/><circle cx="820" cy="150" r=".9"/><circle cx="960" cy="40" r="1.2"/><circle cx="1080" cy="120" r="1"/>
-      <circle cx="1210" cy="60" r="1.5"/><circle cx="1330" cy="140" r="1"/><circle cx="1460" cy="50" r="1.2"/><circle cx="1540" cy="170" r=".9"/>
-      <circle cx="340" cy="200" r=".8"/><circle cx="640" cy="210" r=".8"/><circle cx="1150" cy="220" r=".8"/><circle cx="1400" cy="240" r=".8"/>
-      <circle cx="40" cy="180" r="1"/><circle cx="900" cy="250" r=".7"/>
-    </g>
     <!-- shooting arc -->
     <path d="M760 560 C 900 320, 1080 200, 1360 130" fill="none" stroke="url(#arc)" stroke-width="2"/>
     <circle cx="1360" cy="130" r="3" fill="#fff"/>
@@ -466,37 +456,17 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
     <!-- sun -->
     <ellipse cx="960" cy="585" rx="560" ry="300" fill="url(#sun)"/>
     <circle cx="960" cy="578" r="30" fill="#fff8e1"/>
-    <circle cx="960" cy="578" r="60" fill="#ffe7a8" opacity=".35" filter="url(#soft2)"/>
+    <image href="sahne-isik.webp" width="1600" height="900"/>
 
     <!-- high wispy clouds -->
-    <g opacity=".55" filter="url(#soft2)">
-      <ellipse cx="300" cy="390" rx="200" ry="14" fill="#ff8f7a"/>
-      <ellipse cx="560" cy="440" rx="160" ry="10" fill="#ffae7a"/>
-      <ellipse cx="1300" cy="380" rx="240" ry="16" fill="#c95b8f"/>
-      <ellipse cx="1450" cy="300" rx="180" ry="20" fill="#7b3f8f"/>
-      <ellipse cx="1080" cy="460" rx="140" ry="9" fill="#ffc07a"/>
-    </g>
+    
 
     <!-- far mountains -->
     <path d="M0 640 L120 590 L210 615 L330 560 L440 610 L560 585 L650 620 L760 600 L860 630 L980 590 L1100 625 L1240 570 L1360 610 L1480 580 L1600 610 L1600 720 L0 720Z" fill="url(#farMtn)" opacity=".85"/>
     <path d="M1180 640 L1300 520 L1370 560 L1450 490 L1540 560 L1600 540 L1600 720 L1180 720Z" fill="#4a2c6a" opacity=".9"/>
 
     <!-- cloud sea -->
-    <g class="cloud-a" filter="url(#soft)">
-      <ellipse cx="200" cy="690" rx="320" ry="60" fill="url(#seaCloud)"/>
-      <ellipse cx="620" cy="700" rx="300" ry="55" fill="url(#seaCloud)"/>
-      <ellipse cx="1100" cy="690" rx="360" ry="60" fill="url(#seaCloud)"/>
-      <ellipse cx="1550" cy="700" rx="300" ry="60" fill="url(#seaCloud)"/>
-    </g>
-    <g class="cloud-b" filter="url(#soft)" opacity=".9">
-      <ellipse cx="400" cy="760" rx="380" ry="70" fill="#5a3a86"/>
-      <ellipse cx="950" cy="770" rx="420" ry="70" fill="#4b3380"/>
-      <ellipse cx="1450" cy="760" rx="360" ry="70" fill="#3d2b70"/>
-    </g>
-    <g filter="url(#soft2)" opacity=".7">
-      <ellipse cx="760" cy="655" rx="260" ry="14" fill="#ffc8a0"/>
-      <ellipse cx="1020" cy="665" rx="220" ry="12" fill="#ffb08a"/>
-    </g>
+    <image href="sahne-bulut.webp" width="1600" height="900"/>
 
     <!-- foreground peak -->
     <path d="M820 900 L860 760 L905 735 L930 690 L985 668 L1040 640 L1110 628 L1150 645 L1180 690 L1230 712 L1270 760 L1330 790 L1400 840 L1460 900Z" fill="url(#peak)"/>
@@ -518,10 +488,13 @@ footer .icons a:hover{opacity:1;color:var(--amber)}
       <path d="M22 60 l10 48 l8 0 l-8 -48z"/>
       <path d="M8 24 l-6 30 l5 1 l7 -28z"/>
     </g>
-    <ellipse cx="1110" cy="628" rx="80" ry="6" fill="#ffb35c" opacity=".25" filter="url(#soft2)"/>
+    <ellipse cx="1110" cy="628" rx="96" ry="14" fill="url(#dip)"/>
     </g>
     <rect y="860" width="1600" height="200" fill="#0b0a1f"/>
   </svg>
+  <svg class="hero-scene stars s0" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff" transform="translate(0 -40)"><circle cx="120" cy="60" r="1.2"/><circle cx="560" cy="110" r="1"/><circle cx="960" cy="40" r="1.2"/><circle cx="1330" cy="140" r="1"/><circle cx="340" cy="200" r=".8"/><circle cx="1400" cy="240" r=".8"/></g></svg>
+  <svg class="hero-scene stars s1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff" transform="translate(0 -40)"><circle cx="260" cy="130" r="1"/><circle cx="700" cy="70" r="1.3"/><circle cx="1080" cy="120" r="1"/><circle cx="1460" cy="50" r="1.2"/><circle cx="640" cy="210" r=".8"/><circle cx="40" cy="180" r="1"/></g></svg>
+  <svg class="hero-scene stars s2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff" transform="translate(0 -40)"><circle cx="420" cy="40" r="1.4"/><circle cx="820" cy="150" r=".9"/><circle cx="1210" cy="60" r="1.5"/><circle cx="1540" cy="170" r=".9"/><circle cx="1150" cy="220" r=".8"/><circle cx="900" cy="250" r=".7"/></g></svg>
 
   <div class="wrap hero-inner">
     <span class="pill reveal"><span class="dot"></span>Yazılım Geliştirme <i>•</i> Yapay Zekâ <i>•</i> Teknoloji</span>
@@ -761,8 +734,11 @@ const PROJECTS = {
 };
 
 /* ---------- hero scene focus on small screens ---------- */
-const scene=document.querySelector('.hero-scene');
-const fitScene=()=>scene.setAttribute('preserveAspectRatio',innerWidth<700?'xMaxYMin slice':'xMidYMin slice');
+const scenes=document.querySelectorAll('.hero-scene');
+const fitScene=()=>scenes.forEach(s=>s.setAttribute('preserveAspectRatio',innerWidth<700?'xMaxYMin slice':'xMidYMin slice'));
+/* off-screen animations cost frames for nothing */
+const gorunur=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('dur',!e.isIntersecting)));
+document.querySelectorAll('.hero,.board').forEach(e=>gorunur.observe(e));
 fitScene();addEventListener('resize',fitScene);
 
 /* ---------- nav ---------- */
