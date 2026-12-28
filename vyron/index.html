@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VYRON</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050818"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VYRON"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://ntfy.sh; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://wtytkgudfshwefntzguy.supabase.co wss://wtytkgudfshwefntzguy.supabase.co; media-src blob: data:; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon.png"><link rel="icon" href="ikon.png">
 <style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{background:#050818}body{min-height:100dvh;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:auto;padding:calc(48px + env(safe-area-inset-top)) 22px calc(32px + env(safe-area-inset-bottom));background:radial-gradient(90% 46% at 50% 0,#141f66,#050818 80%) no-repeat;color:#eef2ff;font:17px/1.5 system-ui,sans-serif}
 img{width:84px;border-radius:20px}h1{font-size:28px;font-weight:600;line-height:1.2;text-wrap:balance}p,li{color:#b4bfe2}ol{padding-left:22px;display:grid;gap:10px}
@@ -49,25 +49,30 @@ async function bak(){
   if(al("bagli"))return goster("VYRON hazır",el("p",{},"Önemli bir şey olduğunda buradan haber alırsın. Bu sayfayı kapatabilirsin."),dug("Yeniden bağla",kur,"d ik"));kur()}
 
 /* ---------- telefon hattı: iki uçta şifreli ---------- */
-const R="https://ntfy.sh",yazB=b=>{let s="";new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return yaz(s)},kod=new TextEncoder(),coz8=new TextDecoder();let HAT=null;
+/* Yalnız şifreli iletileri taşıyan canlı hat; anahtar herkese açık türdendir, tabloya bir şey yazılmaz. */
+const R="https://wtytkgudfshwefntzguy.supabase.co",RK="sb_publishable_-K1b32G6vSLWihLaOK8aIQ_jNjmMCVw",PARCA=120000,yazB=b=>{let s="";new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return yaz(s)},kod=new TextEncoder(),coz8=new TextDecoder();let HAT=null;
 async function hatAc(gizli,bekle={}){
   const kok=await crypto.subtle.importKey("raw",ham(gizli),"HKDF",false,["deriveBits"]),tur=(ad,n)=>crypto.subtle.deriveBits({name:"HKDF",hash:"SHA-256",salt:kod.encode("vyron-hat-1"),info:kod.encode(ad)},kok,n*8);
   const konu=async y=>"vy"+[...new Uint8Array(await tur("konu-"+y,16))].map(x=>x.toString(16).padStart(2,"0")).join(""),an=async(y,is)=>crypto.subtle.importKey("raw",await tur("anahtar-"+y,32),"AES-GCM",false,[is]);
-  const [ky,kg,ay,ag]=[await konu("y"),await konu("g"),await an("y","encrypt"),await an("g","decrypt")],gorulen=new Set();let es=null,son=Math.floor(Date.now()/1000)-5;
-  const al_=async e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.event!=="message")return;son=m.time||son;let b;
-    try{if(m.attachment){if(!m.attachment.url.startsWith(R+"/file/"))return;b=new Uint8Array(await(await fetch(m.attachment.url)).arrayBuffer())}else b=ham(m.message);
+  const [ky,kg,ay,ag]=[await konu("y"),await konu("g"),await an("y","encrypt"),await an("g","decrypt")],gorulen=new Set();let ws=null,hz=null,atis=0,bitti=false;const kutu={};
+  const birles=p=>{if(!p||!(p.t>0&&p.t<=24&&p.n>=0&&p.n<p.t))return"";if(p.t===1)return p.d;const k=kutu[p.k]=kutu[p.k]||[];k[p.n]=p.d;if(k.filter(x=>x!=null).length<p.t)return"";delete kutu[p.k];return k.join("")};
+  const al_=async m=>{const g=birles(m);if(!g)return;try{const b=ham(g);
       const d=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12),additionalData:kod.encode("g")},ag,b.slice(12))),n=d.indexOf(10),h=JSON.parse(coz8.decode(d.slice(0,n)));
       if(gorulen.has(h.i)||Math.abs(Date.now()/1000-h.z)>150)return;gorulen.add(h.i);h.ses=d.length>n+1?d.slice(n+1):null;const f=bekle[h.re];if(f){delete bekle[h.re];f(h)}}catch(_){}};
-  const dinle=()=>{if(es&&es.readyState!==2)return;es=new EventSource(`${R}/${kg}/sse?since=${son-3}`);es.onmessage=al_};dinle();
-  return{bekle,dinle,yenile(){if(es)es.close();es=null;dinle()},kapat(){if(es)es.close()},
-    async gonder(h,ek,yol){
+  const dinle=()=>{if(ws&&ws.readyState<2)return hz;clearInterval(atis);const w=ws=new WebSocket(`${R.replace("http","ws")}/realtime/v1/websocket?apikey=${RK}&vsn=1.0.0`);
+    hz=new Promise((ok,ko)=>{const z=setTimeout(()=>ko(Error("Bağlantı kurulamadı. İnternetini denetle.")),12000);w.onopen=()=>{w.send(JSON.stringify({topic:"realtime:"+kg,event:"phx_join",ref:"j",join_ref:"j",payload:{config:{broadcast:{ack:false,self:false},presence:{key:""},private:false}}}));atis=setInterval(()=>w.readyState===1&&w.send('{"topic":"phoenix","event":"heartbeat","payload":{},"ref":"h"}'),25000)};
+      w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.event==="phx_reply"&&m.ref==="j"){clearTimeout(z);m.payload.status==="ok"?ok():ko(Error("Bağlantı kurulamadı."))}else if(m.event==="broadcast"&&m.payload)al_(m.payload.payload)};
+      w.onclose=()=>{clearTimeout(z);ko(Error("Bağlantı koptu."));if(!bitti&&ws===w&&!document.hidden)setTimeout(()=>{if(ws===w&&!bitti)dinle()},1500)}});hz.catch(()=>{});return hz};dinle();
+  return{bekle,dinle,yenile(){dinle()},kapat(){bitti=true;clearInterval(atis);if(ws)ws.close()},
+    async gonder(h,ek,yol){await dinle();
       const i=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("");const soz=new Promise((ok,ko)=>{bekle[i]=ok;setTimeout(()=>{if(bekle[i]){delete bekle[i];ko(Error("Bilgisayarına ulaşamadım. Açık, VYRON çalışıyor ve internete bağlı mı?"))}},h.op==="merhaba"?12000:75000)});soz.catch(()=>{});
       await(yol||this).yolla({...h,i},ek);return soz},
     async yolla(h,ek){
       const bas=kod.encode(JSON.stringify({z:Math.floor(Date.now()/1000),...h})+"\n"),d=new Uint8Array(bas.length+(ek?ek.byteLength:0));d.set(bas);if(ek)d.set(new Uint8Array(ek),bas.length);
       const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:kod.encode("y")},ay,d)),t=new Uint8Array(12+c.length);t.set(iv);t.set(c,12);
-      let r;try{r=await(t.length<2600?fetch(`${R}/${ky}?firebase=no`,{method:"POST",body:yazB(t)}):fetch(`${R}/${ky}?firebase=no&filename=v.bin`,{method:"POST",body:t}))}catch(_){throw Error("İnternet bağlantın yok gibi görünüyor.")}
-      if(!r.ok)throw Error(r.status===429?"Kısa sürede çok fazla konuşuldu. Birkaç dakika sonra yeniden dene.":"İletilemedi, yeniden dene.")}}}
+      const y=yazB(t),k=Math.random().toString(36).slice(2)+Date.now().toString(36),n=Math.ceil(y.length/PARCA);if(n>24)throw Error("Konuşma çok uzun oldu, daha kısa sor.");
+      for(let i=0;i<n;i++){let r;try{r=await fetch(`${R}/realtime/v1/api/broadcast`,{method:"POST",headers:{apikey:RK,"Content-Type":"application/json"},body:JSON.stringify({messages:[{topic:ky,event:"m",payload:{k,n:i,t:n,d:y.slice(i*PARCA,(i+1)*PARCA)}}]})})}catch(_){throw Error("İnternet bağlantın yok gibi görünüyor.")}
+        if(!r.ok)throw Error(r.status===429?"Kısa sürede çok fazla konuşuldu. Birkaç dakika sonra yeniden dene.":"İletilemedi, yeniden dene.")}}}}
 
 /* ---------- konuşma ekranı ---------- */
 const ses=new Audio();ses.setAttribute("playsinline","");
