@@ -345,6 +345,9 @@ function start() {
     ui.hint.style.opacity = 1 - seg(p, 0.02, 0.08);
     ui.bar.style.transform = `scaleX(${p})`;
 
+    // fully transparent text still costs a big layer; take it off the screen
+    for (const el of [ui.title, ui.ghost, ui.tag, ui.end]) { const v = el.style.opacity < 0.01 ? 'hidden' : ''; if (el.style.visibility !== v) el.style.visibility = v; }
+
     composer.render();
   }
   /* Watch the typical frame time. Lower the resolution only if the device is really slow and it really helps. */
@@ -358,7 +361,7 @@ function start() {
     if (times.length < 60) return;
     const mid = times.sort((a, b) => a - b)[30]; times.length = 0; skip = 20;
     if (before && mid > before * 0.88) { quality /= 0.78; settled = true; resize(); return; } // no gain: sharp again
-    if (mid <= 23 || quality < 0.5) { settled = mid <= 23 && before > 0; before = 0; return; }
+    if (mid <= 30 || quality < 0.5) { settled = mid <= 30 && before > 0; before = 0; return; } // under ~33 fps only
     before = mid; quality *= 0.78; resize();
   };
   function loop() {
