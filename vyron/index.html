@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VYRON</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050818"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VYRON"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon.png"><link rel="icon" href="ikon.png">
+<style>*{box-sizing:border-box;margin:0}html{background:#050818}body{min-height:100dvh;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:auto;padding:calc(48px + env(safe-area-inset-top)) 22px calc(32px + env(safe-area-inset-bottom));background:radial-gradient(90% 46% at 50% 0,#141f66,#050818 80%) no-repeat;color:#eef2ff;font:17px/1.5 system-ui,sans-serif}
+img{width:84px;border-radius:20px}h1{font-size:28px;font-weight:600;line-height:1.2;text-wrap:balance}p,li{color:#b4bfe2}ol{padding-left:22px;display:grid;gap:10px}
+.d{display:grid;place-items:center;width:100%;min-height:54px;padding:10px 20px;border:0;border-radius:16px;background:linear-gradient(90deg,#4f6bff,#8a6bff);color:#fff;font:600 17px/1.3 system-ui;text-decoration:none;text-align:center}.d.ik{background:#161f4d;border:1px solid rgba(140,165,255,.3)}
+textarea{width:100%;min-height:74px;padding:12px 14px;border-radius:14px;border:1px solid rgba(140,165,255,.3);background:rgba(8,13,38,.8);color:#fff;font:15px/1.4 ui-monospace,monospace}#n{color:#ffd0a0}#n:empty{display:none}:focus-visible{outline:3px solid #a08bff;outline-offset:2px}</style></head>
+<body><img src="ikon.png" alt=""><h1 id="b"></h1><div id="ic" style="display:grid;gap:14px"></div><p id="n" role="status"></p>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),ic=$("ic"),el=(a,o,...k)=>{const e=Object.assign(document.createElement(a),o);e.append(...k);return e},not=m=>{$("n").textContent=m||""};
+const al=k=>{try{return localStorage.getItem(k)||""}catch(_){return""}},koy=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const dug=(m,f,c="d")=>{const b=el("button",{className:c,type:"button"},m);b.onclick=async()=>{b.disabled=true;not("");try{await f()}catch(e){not(e.message)}b.disabled=false};return b};
+const ham=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+const yaz=s=>btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const ev=a=>/^http:\/\/(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|169\.254\.)[\d.]+:\d{2,5}(\/|$)/.test(a); // yalnız ev ağındaki bilgisayara gidilir
+const kurulu=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function goster(b,...k){$("b").textContent=b;ic.replaceChildren(...k)}
+function coz(m){try{const o=JSON.parse(new TextDecoder().decode(ham(m.trim())));if(o.k&&o.t&&ev(o.b))return o}catch(_){}throw Error("Bu kod geçerli değil. Telefon sayfasından yeniden kopyala.")}
+async function ac(kod){
+  const o=coz(kod);if(!("PushManager" in window)||!("Notification" in window))throw Error("Bu telefon ana ekran bildirimlerini desteklemiyor. iOS 16.4 ya da üstü gerekiyor.");
+  if(await Notification.requestPermission()!=="granted")throw Error("Bildirim izni verilmedi. iPhone Ayarlar, Bildirimler, VYRON'dan açabilirsin.");
+  const r=await navigator.serviceWorker.ready,eski=await r.pushManager.getSubscription();if(eski)await eski.unsubscribe();
+  const s=(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ham(o.k)})).toJSON();
+  const a=el("a",{className:"d",href:`${o.b}/iphone/bagla#${yaz(JSON.stringify({t:o.t,s:{endpoint:s.endpoint,keys:s.keys}}))}`,target:"_blank",rel:"noopener"},"Bilgisayarıma bağla");a.onclick=()=>koy("bagli","1");
+  goster("Son adım",el("p",{},"Telefonun bilgisayarınla aynı Wi-Fi'da olsun. Açılan sayfada \"Bağlandı\" yazınca bitti."),a)}
+function kur(){
+  const t=el("textarea",{placeholder:"Kodu buraya yapıştır",ariaLabel:"Bağlantı kodu",autocapitalize:"none",spellcheck:false});
+  goster("Bilgisayarını bağla",el("p",{},"Telefon sayfasında kopyaladığın kodu yapıştır, sonra bildirimlere izin ver."),t,dug("Panodan yapıştır",async()=>{let m;try{m=await navigator.clipboard.readText()}catch(_){throw Error("Kutuya uzun basıp Yapıştır'ı seç.")}t.value=m;coz(m)},"d ik"),dug("Bildirimlere izin ver",()=>ac(t.value)))}
+async function bak(){
+  if(!kurulu)return goster("VYRON'u ana ekranına ekle",el("ol",{},el("li",{},"Safari'de Paylaş simgesine dokun."),el("li",{},"\"Ana Ekrana Ekle\"yi seç ve Ekle'ye bas."),el("li",{},"Ana ekrandaki VYRON simgesini aç.")),el("p",{},"Bağlantı kodun panoda durur, bir sonraki adımda yapıştırırsın."));
+  let s=null;try{const r=await(await caches.open("vyron-arama")).match("son");s=r&&await r.json()}catch(_){}
+  if(s&&Date.now()-s.at<120000&&ev(s.u))return goster("VYRON seni arıyor",el("p",{},"Konuşmak için aç. Telefonun bilgisayarınla aynı Wi-Fi'da olmalı."),el("a",{className:"d",href:s.u,target:"_blank",rel:"noopener"},"Aç"));
+  if(al("bagli"))return goster("VYRON hazır",el("p",{},"Önemli bir şey olduğunda buradan haber alırsın. Bu sayfayı kapatabilirsin."),dug("Yeniden bağla",kur,"d ik"));kur()}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>not("Bildirim hizmeti açılamadı."));navigator.serviceWorker.addEventListener("message",bak)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!document.querySelector("textarea"))bak()});bak();
+</script></body></html>
