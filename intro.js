@@ -6,6 +6,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const intro = document.getElementById('intro');
 const canvas = document.getElementById('introCanvas');
@@ -17,9 +18,15 @@ function start() {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSmall, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   } catch (e) { intro.classList.add('no-webgl'); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, isSmall ? 1.25 : 1.6));
+  /* Sharpness: draw at least 1080 px on the short side when the screen has them; step down only if the device can't keep up. */
+  const maxTex = renderer.capabilities.getMaxAnisotropy();
+  const shortSide = () => Math.min(canvas.clientWidth, canvas.clientHeight) || 1;
+  const bestRatio = () => Math.min(devicePixelRatio || 1, Math.max(1, (isSmall ? 1080 : 1440) / shortSide()));
+  let quality = 1;                                // 1 = full, lowered by the frame-time watcher below
+  const ratio = () => Math.max(Math.min(devicePixelRatio || 1, isSmall ? 1.5 : 1), bestRatio() * quality);
+  renderer.setPixelRatio(ratio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -41,7 +48,7 @@ function start() {
   const canvasTex = (w, h, draw) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     draw(c.getContext('2d'), w, h);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxTex; return t;
   };
   const rand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
@@ -82,12 +89,13 @@ function start() {
     ['#c3e88d', '    model = AI.train(idea)'], null,
     ['#c3e88d', '    app = Flutter.create(model)'], null,
     ['#89ddff', '    return '], ['#ffcb6b', 'app.ship()'], null, null,
-    ['#676e95', '# NaviX · Hydro AI · ZİRV'], null,
+    ['#676e95', '# VYRON · NaviX · Hydro AI · ZİRV'], null,
     ['#82aaff', 'for '], ['#eeffff', 'p '], ['#82aaff', 'in '], ['#eeffff', 'projects:'], null,
     ['#c3e88d', '    p.deploy(cloud="supabase")'], null,
     ['#c3e88d', '    print(f"🚀 {p.name}")'], null,
   ];
-  const makeScreen = (variant) => canvasTex(512, 320, (g, w, h) => {
+  const makeScreen = (variant) => canvasTex(1024, 640, (g, w, h) => {
+    g.scale(2, 2); w /= 2; h /= 2;
     g.fillStyle = '#0d0b1f'; g.fillRect(0, 0, w, h);
     g.fillStyle = '#17142f'; g.fillRect(0, 0, w, 22);
     ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(14 + i * 16, 11, 4.5, 0, 7); g.fill(); });
@@ -103,8 +111,8 @@ function start() {
   });
   const screens = [makeScreen(0), makeScreen(1)];
 
-  const signTex = canvasTex(1024, 256, (g, w, h) => {
-    g.clearRect(0, 0, w, h);
+  const signTex = canvasTex(2048, 512, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.scale(2, 2); w /= 2; h /= 2;
     g.font = '800 130px "Plus Jakarta Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.shadowColor = '#9ab8ff'; g.shadowBlur = 28; g.fillStyle = '#eef2ff'; g.fillText('AliGorithm', w / 2, h / 2 + 6);
   });
@@ -169,6 +177,7 @@ function start() {
       l.scale.set(0.5, 1.6, 0.25); l.rotation.set(rand() - 0.5, rand() * 6, (rand() - 0.5) * 1.2);
     }
   };
+  const screenM = screens.map(map => { const m = new THREE.MeshBasicMaterial({ map }); m.color.setScalar(1.25); return m; });
   const deskAt = (x, z, rot, screenIdx) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g);
     add(new RoundedBoxGeometry(2.2, 0.06, 0.9, 2, 0.02), M.desk, 0, 0.75, 0, g);
@@ -176,8 +185,7 @@ function start() {
     // monitor
     add(new THREE.BoxGeometry(0.06, 0.32, 0.06), M.dark, 0, 0.94, -0.25, g);
     add(new RoundedBoxGeometry(1.15, 0.7, 0.05, 2, 0.02), M.dark, 0, 1.36, -0.28, g);
-    const scr = add(new THREE.PlaneGeometry(1.08, 0.64), new THREE.MeshBasicMaterial({ map: screens[screenIdx] }), 0, 1.36, -0.25, g);
-    scr.material.color.setScalar(1.25);
+    add(new THREE.PlaneGeometry(1.08, 0.64), screenM[screenIdx], 0, 1.36, -0.25, g);
     add(new THREE.BoxGeometry(0.6, 0.02, 0.2), M.dark, 0, 0.79, 0.12, g);
     add(new THREE.BoxGeometry(0.1, 0.02, 0.14), M.dark, 0.48, 0.79, 0.12, g);
     add(new THREE.CylinderGeometry(0.05, 0.04, 0.12, 12), M.pot, -0.8, 0.84, -0.1, g);
@@ -210,18 +218,33 @@ function start() {
   for (let c = 0; c < 3; c++) deskAt(-9.6, -2 - c * 2.6, Math.PI / 2, c % 2);
 
   // shelf + books near sign wall
+  const bookM = [0x8b5cf6, 0xff9a3c, 0xe8e4ff, 0x5b7cff, 0x2a2650].map(c => mat(c));
   const shelf = new THREE.Group(); shelf.position.set(-7.6, 0, -14.6); scene.add(shelf);
   for (let s = 0; s < 4; s++) add(new THREE.BoxGeometry(3, 0.05, 0.4), M.dark, 0, 0.4 + s * 0.75, 0, shelf);
   for (let s = 0; s < 4; s++) for (let b = 0; b < 12; b++) {
     if (rand() > 0.8) continue;
     const bh = 0.35 + rand() * 0.25;
-    add(new THREE.BoxGeometry(0.08 + rand() * 0.06, bh, 0.28), mat([0x8b5cf6, 0xff9a3c, 0xe8e4ff, 0x5b7cff, 0x2a2650][(b + s) % 5]), -1.35 + b * 0.23, 0.43 + s * 0.75 + bh / 2, 0, shelf);
+    add(new THREE.BoxGeometry(0.08 + rand() * 0.06, bh, 0.28), bookM[(b + s) % 5], -1.35 + b * 0.23, 0.43 + s * 0.75 + bh / 2, 0, shelf);
   }
   plantAt(7.8, -13.8, 1.4); plantAt(4.5, -13.8, 1);
   // reception counter under sign
   add(new RoundedBoxGeometry(5, 1.05, 0.9, 4, 0.1), M.dark, 0, 0.53, -11.6);
   add(new THREE.BoxGeometry(5.02, 0.05, 0.92), M.marbleDark, 0, 1.06, -11.6);
   add(new THREE.BoxGeometry(5.02, 0.04, 0.04), M.ledBlue, 0, 0.05, -11.13);
+
+  /* ---------- merge everything that never moves: hundreds of draws become a few ---------- */
+  {
+    const moving = new Set([ring, ring2, sign]), groups = new Map();
+    scene.updateMatrixWorld(true);
+    scene.traverse(o => { if (o.isMesh && !moving.has(o)) { const k = o.material; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(o); } });
+    const old = [];
+    groups.forEach((list, m) => {
+      const geo = mergeGeometries(list.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrixWorld); return g; }));
+      if (!geo) return;
+      const one = new THREE.Mesh(geo, m); one.matrixAutoUpdate = false; one.frustumCulled = false; scene.add(one); old.push(...list);
+    });
+    old.forEach(o => { o.removeFromParent(); o.geometry.dispose(); });
+  }
 
   /* ---------- lights ---------- */
   scene.add(new THREE.HemisphereLight(0x8f86ff, 0x120e2a, 0.55));
@@ -232,7 +255,8 @@ function start() {
   const city = new THREE.PointLight(0x8a6cff, 18, 14, 1.6); city.position.set(10, 2.2, -4); scene.add(city);
 
   /* ---------- post ---------- */
-  const composer = new EffectComposer(renderer);
+  // samples: real edge smoothing (the canvas' own antialias has no effect behind a composer)
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.55, 0.86);
   composer.addPass(bloom);
@@ -274,26 +298,34 @@ function start() {
   stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(intro);
 
+  let lastSize = '';
   const resize = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w, h);
+    const w = canvas.clientWidth, h = canvas.clientHeight, pr = ratio(), id = w + 'x' + h + '@' + pr;
+    if (!w || !h || id === lastSize) return;      // phones fire resize while the address bar moves
+    lastSize = id;
+    renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
+    composer.setPixelRatio(pr); composer.setSize(w, h);
+    const b = Math.min(1, 1080 / (h * pr)); bloom.setSize(w * pr * b, h * pr * b); // the glow is blurry anyway
     camera.aspect = w / h; camera.updateProjectionMatrix();
   };
   addEventListener('resize', resize); resize(); readScroll();
 
+  let last = performance.now(), sx = 0, sy = 0;
   const tmp = new THREE.Vector3(), look = new THREE.Vector3();
   function frame(now) {
-    const t = (now - t0) / 1000;
-    prog += (target - prog) * (reduce ? 1 : 0.075);
+    const t = (now - t0) / 1000, dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now;
+    const ease = (k) => 1 - Math.pow(1 - k, dt * 60); // same feel at 60, 90 and 120 Hz
+    prog += (target - prog) * (reduce ? 1 : ease(0.085));
     const p = prog;
     posCurve.getPointAt(p, tmp); tgtCurve.getPointAt(p, look);
-    if (!drag) yawTarget *= 0.985;               // slowly return to the path's view after letting go
-    yaw += (yawTarget - yaw) * 0.12;
+    if (!drag) yawTarget *= 1 - ease(0.015);               // slowly return to the path's view after letting go
+    yaw += (yawTarget - yaw) * ease(0.12);
     if (yaw) {                                    // turn the view around the camera (left/right)
       const dx = look.x - tmp.x, dz = look.z - tmp.z, a = yaw * 1.1, c = Math.cos(a), s = Math.sin(a);
       look.x = tmp.x + dx * c - dz * s; look.z = tmp.z + dx * s + dz * c;
     }
-    tmp.x += Math.sin(t * 0.35) * 0.08 + mx * 0.35; tmp.y += Math.sin(t * 0.5) * 0.04 - my * 0.2;
+    sx += (mx - sx) * ease(0.08); sy += (my - sy) * ease(0.08);
+    tmp.x += Math.sin(t * 0.35) * 0.08 + sx * 0.35; tmp.y += Math.sin(t * 0.5) * 0.04 - sy * 0.2;
     if (camera.aspect < 1) tmp.z += (1 - camera.aspect) * 4.5 * seg(p, 0.6, 1); // portrait: step back so the sign fits
     camera.position.copy(tmp); camera.lookAt(look);
     ring.rotation.z = t * 0.15; ring2.rotation.z = -t * 0.2;
@@ -315,14 +347,27 @@ function start() {
 
     composer.render();
   }
-  let raf = 0;
+  /* Watch the real frame time; if the device falls below ~48 fps, lower the resolution one step. */
+  let raf = 0, prevTick = 0, sum = 0, n = 0, skip = 30;
+  const watch = now => {
+    const d = now - prevTick; prevTick = now;
+    if (d > 200) return;                          // tab was in the background
+    if (skip > 0) { skip--; return; }
+    sum += d; n++;
+    if (n < 45) return;
+    const avg = sum / n; sum = n = 0;
+    if (avg > 21 && quality > 0.45) { quality *= avg > 34 ? 0.7 : 0.85; skip = 15; resize(); }
+  };
   function loop() {
-    cancelAnimationFrame(raf);
-    const tick = now => { if (!visible) return; frame(now); raf = requestAnimationFrame(tick); };
+    cancelAnimationFrame(raf); prevTick = performance.now();
+    const tick = now => { if (!visible) return; watch(now); frame(now); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
   }
-  intro.classList.add('ready');
-  loop();
+  const begin = () => { intro.classList.add('ready'); loop(); };
+  renderer.setRenderTarget(composer.renderTarget1); // shaders differ per target, so prepare the ones really used
+  const ready = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null);
+  ready.then(begin, begin);                       // no stutter on the first scroll
   // expose for testing (render a given progress without waiting)
+  window.__introInfo = () => { let m = 0; scene.traverse(o => { m += o.isMesh ? 1 : 0; }); return { meshes: m, w: canvas.width, h: canvas.height, quality }; };
   window.__introRender = p => { target = prog = p; frame(performance.now()); };
 }

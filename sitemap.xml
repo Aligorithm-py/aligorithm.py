@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://alikaya.dev/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alikaya.dev/vyron-ai/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://alikaya.dev/vyron-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alikaya.dev/vyron-ai/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alikaya.dev/vyron-ai/"/>
+  </url>
+  <url>
+    <loc>https://alikaya.dev/vyron-ai/en/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://alikaya.dev/vyron-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alikaya.dev/vyron-ai/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alikaya.dev/vyron-ai/"/>
   </url>
 </urlset>
