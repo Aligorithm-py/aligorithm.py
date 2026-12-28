@@ -45,7 +45,7 @@ async function bak(){
     return goster("VYRON'u ana ekranına ekle",el("ol",{},el("li",{},"Safari'de Paylaş simgesine dokun."),el("li",{},"\"Ana Ekrana Ekle\"yi seç ve Ekle'ye bas."),el("li",{},"Ana ekrandaki VYRON simgesini aç.")),el("p",{},"Kod kendiliğinden geçer. VYRON yine de kod sorarsa bu düğmeyle kopyalayıp yapıştır."),b)}
   if(al("hat"))return hatli();
   let s=null;try{const r=await(await caches.open("vyron-arama")).match("son");s=r&&await r.json()}catch(_){}
-  if(s&&s.u&&Date.now()-s.at<120000&&ev(s.u))return goster("VYRON seni arıyor",el("p",{},"Konuşmak için aç. Telefonun bilgisayarınla aynı Wi-Fi'da olmalı."),el("a",{className:"d",href:s.u,target:"_blank",rel:"noopener"},"Aç"));
+  if(s&&s.u&&Date.now()-s.at<(s.son?18e5:120000)&&ev(s.u)){navigator.serviceWorker.ready.then(r=>r.getNotifications()).then(l=>l.forEach(n=>n.close())).catch(()=>{});return goster(s.son?"VYRON seni aradı":"VYRON seni arıyor",el("p",{},"Konuşmak için aç. Telefonun bilgisayarınla aynı Wi-Fi'da olmalı."),el("a",{className:"d",href:s.u,target:"_blank",rel:"noopener"},"Aç"));}
   if(al("bagli"))return goster("VYRON hazır",el("p",{},"Önemli bir şey olduğunda buradan haber alırsın. Bu sayfayı kapatabilirsin."),dug("Yeniden bağla",kur,"d ik"));kur()}
 
 /* ---------- telefon hattı: iki uçta şifreli ---------- */
