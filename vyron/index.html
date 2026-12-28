@@ -18,19 +18,26 @@ const yaz=s=>btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const ev=a=>/^http:\/\/(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|169\.254\.)[\d.]+:\d{2,5}(\/|$)/.test(a); // yalnız ev ağındaki bilgisayara gidilir
 const kurulu=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function goster(b,...k){$("b").textContent=b;ic.replaceChildren(...k)}
-function coz(m){try{const o=JSON.parse(new TextDecoder().decode(ham(m.trim())));if(o.k&&o.t&&ev(o.b))return o}catch(_){}throw Error("Bu kod geçerli değil. Telefon sayfasından yeniden kopyala.")}
+function coz(m){try{const o=JSON.parse(new TextDecoder().decode(ham(m.trim())));if(o.k&&o.t&&ev(o.b))return o}catch(_){}throw Error(/^\s*\d{6}\s*$/.test(m)?"Bu 6 haneli kod başka bir bağlantı için. Bilgisayarda Ayarlar, Seni arasın bölümünde \"iPhone'u bağla\"ya bas ve karekodu kamerayla okut.":"Bağlantı kodu geçerli değil. Bilgisayarda yeni karekod açıp okut.")}
+/* Kod adresin # kısmında gelir, sunucuya gitmez. iOS ana ekrana eklerken yalnız çerezi taşıdığı için 30 dakikalık çerezde durur. */
+const sakla=k=>{document.cookie=`vk=${k};max-age=${k?1800:0};path=${location.pathname.replace(/[^/]*$/,"")};secure;samesite=strict`;koy("vk",k?JSON.stringify([k,Date.now()]):"")};
+const sakli=()=>{const c=/(?:^|; )vk=([\w-]+)/.exec(document.cookie);if(c)return c[1];try{const[k,z]=JSON.parse(al("vk"));return Date.now()-z<18e5?k:""}catch(_){return""}};
+if(location.hash.length>40){const k=location.hash.slice(1);try{coz(k);sakla(k)}catch(e){not(e.message)}history.replaceState(null,"",location.pathname)}
 async function ac(kod){
   const o=coz(kod);if(!("PushManager" in window)||!("Notification" in window))throw Error("Bu telefon ana ekran bildirimlerini desteklemiyor. iOS 16.4 ya da üstü gerekiyor.");
   if(await Notification.requestPermission()!=="granted")throw Error("Bildirim izni verilmedi. iPhone Ayarlar, Bildirimler, VYRON'dan açabilirsin.");
   const r=await navigator.serviceWorker.ready,eski=await r.pushManager.getSubscription();if(eski)await eski.unsubscribe();
   const s=(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ham(o.k)})).toJSON();
-  const a=el("a",{className:"d",href:`${o.b}/iphone/bagla#${yaz(JSON.stringify({t:o.t,s:{endpoint:s.endpoint,keys:s.keys}}))}`,target:"_blank",rel:"noopener"},"Bilgisayarıma bağla");a.onclick=()=>koy("bagli","1");
+  const a=el("a",{className:"d",href:`${o.b}/iphone/bagla#${yaz(JSON.stringify({t:o.t,s:{endpoint:s.endpoint,keys:s.keys}}))}`,target:"_blank",rel:"noopener"},"Bilgisayarıma bağla");a.onclick=()=>{koy("bagli","1");sakla("")};
   goster("Son adım",el("p",{},"Telefonun bilgisayarınla aynı Wi-Fi'da olsun. Açılan sayfada \"Bağlandı\" yazınca bitti."),a)}
 function kur(){
-  const t=el("textarea",{placeholder:"Kodu buraya yapıştır",ariaLabel:"Bağlantı kodu",autocapitalize:"none",spellcheck:false});
-  goster("Bilgisayarını bağla",el("p",{},"Telefon sayfasında kopyaladığın kodu yapıştır, sonra bildirimlere izin ver."),t,dug("Panodan yapıştır",async()=>{let m;try{m=await navigator.clipboard.readText()}catch(_){throw Error("Kutuya uzun basıp Yapıştır'ı seç.")}t.value=m;coz(m)},"d ik"),dug("Bildirimlere izin ver",()=>ac(t.value)))}
+  const k=sakli();if(k)return goster("Bildirimlere izin ver",el("p",{},"Önemli bir şey olduğunda VYRON seni buradan arar."),dug("Bildirimlere izin ver",()=>ac(k)));
+  const t=el("textarea",{placeholder:"Bağlantı kodu",ariaLabel:"Bağlantı kodu",autocapitalize:"none",spellcheck:false});
+  goster("Bilgisayarını bağla",el("p",{},"Bir önceki sayfadaki \"Kodu kopyala\"ya bastıysan kodu buraya yapıştır. Basmadıysan bilgisayarda Ayarlar, Seni arasın, \"iPhone'u bağla\"ya basıp karekodu kamerayla yeniden okut."),t,dug("Panodan yapıştır",async()=>{let m;try{m=await navigator.clipboard.readText()}catch(_){throw Error("Kutuya uzun basıp Yapıştır'ı seç.")}t.value=m;coz(m)},"d ik"),dug("Bildirimlere izin ver",()=>ac(t.value)))}
 async function bak(){
-  if(!kurulu)return goster("VYRON'u ana ekranına ekle",el("ol",{},el("li",{},"Safari'de Paylaş simgesine dokun."),el("li",{},"\"Ana Ekrana Ekle\"yi seç ve Ekle'ye bas."),el("li",{},"Ana ekrandaki VYRON simgesini aç.")),el("p",{},"Bağlantı kodun panoda durur, bir sonraki adımda yapıştırırsın."));
+  if(!kurulu){const k=sakli();if(!k)return goster("Önce karekodu okut",el("p",{},"Bilgisayardaki VYRON'da Ayarlar, Seni arasın bölümünü aç, \"iPhone'u bağla\"ya bas ve çıkan karekodu iPhone'unun kamerasıyla okut."));
+    const b=dug("Kodu kopyala",async()=>{await navigator.clipboard.writeText(k);b.textContent="Kopyalandı"},"d ik");
+    return goster("VYRON'u ana ekranına ekle",el("ol",{},el("li",{},"Safari'de Paylaş simgesine dokun."),el("li",{},"\"Ana Ekrana Ekle\"yi seç ve Ekle'ye bas."),el("li",{},"Ana ekrandaki VYRON simgesini aç.")),el("p",{},"Kod kendiliğinden geçer. VYRON yine de kod sorarsa bu düğmeyle kopyalayıp yapıştır."),b)}
   let s=null;try{const r=await(await caches.open("vyron-arama")).match("son");s=r&&await r.json()}catch(_){}
   if(s&&Date.now()-s.at<120000&&ev(s.u))return goster("VYRON seni arıyor",el("p",{},"Konuşmak için aç. Telefonun bilgisayarınla aynı Wi-Fi'da olmalı."),el("a",{className:"d",href:s.u,target:"_blank",rel:"noopener"},"Aç"));
   if(al("bagli"))return goster("VYRON hazır",el("p",{},"Önemli bir şey olduğunda buradan haber alırsın. Bu sayfayı kapatabilirsin."),dug("Yeniden bağla",kur,"d ik"));kur()}
