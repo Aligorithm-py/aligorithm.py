@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sertifika doğrulama | VYRON AI</title>
+<meta name="description" content="VYRON Akademi sertifikalarının gerçek olup olmadığını buradan denetle."><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#050914">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://wtytkgudfshwefntzguy.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="../ikon.png">
+<style>
+@font-face{font-family:Aldrich;src:url(../aldrich.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url(../manrope-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Manrope;src:url(../manrope.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+2212}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{min-height:100dvh;display:flex;flex-direction:column;font:400 1.0625rem/1.65 Manrope,system-ui,sans-serif;color:#eef2ff;background:#050914}
+:focus-visible{outline:3px solid #54ddf5;outline-offset:3px;border-radius:6px}a{color:#a9bcff}
+header{border-bottom:1px solid #ffffff14}header a{display:flex;align-items:center;gap:.7rem;width:min(860px,100% - 2.5rem);min-height:4.4rem;margin:auto;font:400 1.15rem Aldrich,sans-serif;letter-spacing:.06em;color:#fff;text-decoration:none}header img{width:2.2rem;border-radius:.5rem}
+main{flex:1;width:min(860px,100% - 2.5rem);margin:auto;padding:clamp(2.5rem,7vw,5rem) 0;display:grid;gap:1.8rem;align-content:start}
+h1{font-weight:800;letter-spacing:-.03em;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.1;text-wrap:balance}p{max-width:64ch;color:#b6c0e0}
+form{display:flex;gap:.8rem;flex-wrap:wrap}label{flex-basis:100%;font-weight:600}input{flex:1 1 16rem;min-width:0;min-height:3.2rem;padding:0 1.1rem;border:1px solid #33457f;border-radius:.8rem;background:#0b1530;color:#fff;font:inherit}
+button{min-height:3.2rem;padding:0 1.8rem;border:0;border-radius:.8rem;background:#315cff;color:#fff;font:700 1rem Manrope,sans-serif;cursor:pointer}button:hover{background:#4a70ff}
+#s{border-left:4px solid #5b6ca8;padding:.4rem 0 .4rem 1.6rem;display:grid;gap:1.1rem}#s.iyi{border-color:#3ddc97}#s.orta{border-color:#ffc861}#s.kotu{border-color:#ff7d8a}#s h2{font-size:1.5rem;line-height:1.3}.iyi h2{color:#6fe9b3}.orta h2{color:#ffd68a}.kotu h2{color:#ff9ba5}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.6rem}dt{color:#93a0c8}dd{font-weight:600;overflow-wrap:anywhere}
+footer{width:min(860px,100% - 2.5rem);margin:auto;padding:1.6rem 0 2.4rem;font-size:.95rem;color:#93a0c8}@media(max-width:480px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.7rem}}
+</style></head>
+<body><header><a href="../"><img src="../ikon.png" alt="">VYRON AI</a></header>
+<main><h1>Sertifika doğrulama</h1>
+<p id="g">Belgedeki karekodu telefonunun kamerasıyla okut ya da belgeyle gelen doğrulama adresini buraya yapıştır.</p>
+<section id="s" role="status" hidden></section>
+<form id="f"><label for="a">Doğrulama adresi</label><input id="a" autocomplete="off" spellcheck="false" placeholder="https://alikaya.dev/vyron-ai/sertifika/#..."><button>Doğrula</button></form></main>
+<footer>Belgedeki ad ve puan bu sayfadan hiçbir yere gönderilmez; denetim senin cihazında yapılır. VYRON sertifikası kişisel öğrenme belgesidir, akredite bir kurumun belgesi yerine geçmez.</footer>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),el=(a,m)=>{const e=document.createElement(a);if(m!=null)e.textContent=m;return e},ham=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),BULUT="https://wtytkgudfshwefntzguy.supabase.co/functions/v1/vyron-bekci";
+function yaz(tur,bas,acik,l){const s=$("s");s.className=tur;s.hidden=false;s.replaceChildren(el("h2",bas),el("p",acik));if(l){const d=el("dl");l.forEach(([k,v])=>d.append(el("dt",k),el("dd",v)));s.append(d)}}
+async function denetle(m){
+  const p=(m.split("#")[1]||m).trim().split(".");
+  if(p.length!==3||!p.every(x=>/^[\w-]{20,3000}$/.test(x)))return yaz("kotu","Bu bir VYRON doğrulama adresi değil","Belgedeki karekodu yeniden okut ya da adresin tamamını kopyala.");
+  let v,b,ok=false;try{b=ham(p[0]);v=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(b));const k=await crypto.subtle.importKey("raw",ham(p[2]),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,ham(p[1]),b)}catch(_){}
+  if(!ok||!Array.isArray(v)||!/^VYR-\d{4}-[0-9A-F]{8}$/.test(v[0]))return yaz("kotu","Geçersiz belge","İmza içerikle uyuşmuyor: belge değiştirilmiş ya da adres eksik.");
+  const l=[["Ad soyad",String(v[2])],["Program",String(v[1])],["Puan",`${v[3]}/100`],["Tamamlanan bölüm",String(v[5])],["Veriliş",new Date(v[4]*1000).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})],["Sertifika numarası",v[0]]];
+  yaz("orta","Denetleniyor","İmza doğru, VYRON kaydına bakılıyor.",l);
+  let r=null;try{const y=await fetch(BULUT+"?sertifika="+encodeURIComponent(v[0]),{signal:AbortSignal.timeout(9000)});r=y.ok?await y.json():null}catch(_){}
+  if(!r||typeof r.kayit!=="boolean")return yaz("orta","İmza doğru, kayda bakılamadı","Belge verildiği hâliyle duruyor, sonradan değiştirilmemiş. VYRON kaydına şu an ulaşılamadığı için kimin verdiği doğrulanamadı.",l);
+  if(!r.kayit)return yaz("orta","İmza doğru, kayıtta yok","Belge sonradan değiştirilmemiş ama VYRON kaydında bulunmuyor. Sahibinden, VYRON açık ve internete bağlıyken belgeyi yeniden paylaşmasını iste.",l);
+  const z=[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].map(x=>x.toString(16).padStart(2,"0")).join("");
+  if(z!==r.ozet||p[2]!==r.acik)return yaz("kotu","Geçersiz belge","Bu numara kayıtta var ama içeriği uymuyor. Belge değiştirilmiş ya da eskimiş olabilir.");
+  yaz("iyi","Sertifika geçerli","İmza doğru ve belge VYRON kaydıyla aynı.",l);
+}
+const bak=()=>{if(location.hash.length>40){$("a").value=location.href;denetle(location.hash)}};
+$("f").onsubmit=e=>{e.preventDefault();denetle($("a").value)};addEventListener("hashchange",bak);bak();
+</script></body></html>
