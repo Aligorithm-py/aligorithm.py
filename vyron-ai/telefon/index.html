@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VYRON</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050818"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VYRON"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://wtytkgudfshwefntzguy.supabase.co wss://wtytkgudfshwefntzguy.supabase.co; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon.png"><link rel="icon" href="ikon.png">
+<style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{background:#050818}body{min-height:100dvh;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:auto;padding:calc(48px + env(safe-area-inset-top)) 22px calc(32px + env(safe-area-inset-bottom));background:radial-gradient(90% 46% at 50% 0,#141f66,#050818 80%) no-repeat;color:#eef2ff;font:17px/1.5 system-ui,sans-serif}
+img{width:84px;border-radius:20px}h1{font-size:28px;font-weight:600;line-height:1.2;text-wrap:balance}p,li{color:#b4bfe2}ol{padding-left:22px;display:grid;gap:10px}
+.d{display:grid;place-items:center;width:100%;min-height:54px;padding:10px 20px;border:0;border-radius:16px;background:linear-gradient(90deg,#4f6bff,#8a6bff);color:#fff;font:600 17px/1.3 system-ui;text-decoration:none;text-align:center}.d.ik{background:#161f4d;border:1px solid rgba(140,165,255,.3)}
+textarea{width:100%;min-height:74px;padding:12px 14px;border-radius:14px;border:1px solid rgba(140,165,255,.3);background:rgba(8,13,38,.8);color:#fff;font:15px/1.4 ui-monospace,monospace}#n{color:#ffd0a0}#n:empty{display:none}:focus-visible{outline:3px solid #a08bff;outline-offset:2px}.mik{display:grid;place-items:center;width:132px;height:132px;margin:10px auto 0;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8ea4ff,#4a5cf0 55%,#2a2f9e);box-shadow:0 0 44px rgba(100,120,255,.5);transition:transform .15s}.mik svg{width:52px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mik.on{background:radial-gradient(circle at 35% 28%,#ff9fb0,#e0385c 55%,#8f1533);animation:n 1.1s infinite alternate}.mik:disabled{opacity:.45}@keyframes n{to{box-shadow:0 0 80px rgba(255,110,140,.9);transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.mik.on{animation:none}}
+.dr{text-align:center;color:#b4bfe2;min-height:1.5em}.sen{color:#93a2d6;font-size:16px}.soz{color:#fff;font-size:21px;line-height:1.45;min-height:3em}.iki{display:grid;grid-template-columns:1fr 1fr;gap:12px}.yaz{display:flex;gap:10px}.yaz input{flex:1;min-width:0;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid rgba(140,165,255,.3);background:rgba(8,13,38,.8);color:#fff;font:17px system-ui}.yaz .d{width:auto}
+body.kon img{display:none}body.kon h1{font-size:21px;color:#b4bfe2;font-weight:500}.sd{justify-self:center;margin-top:30px;min-height:44px;border:0;background:none;color:#93a2d6;font:15px system-ui;text-decoration:underline}</style></head>
+<body><img src="ikon.png" alt=""><h1 id="b"></h1><div id="ic" style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px"></div><p id="n" role="status"></p>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),ic=$("ic"),el=(a,o,...k)=>{const e=Object.assign(document.createElement(a),o);e.append(...k);return e},not=m=>{$("n").textContent=m||""};
+const al=k=>{try{return localStorage.getItem(k)||""}catch(_){return""}},koy=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}if(k==="hat"||k==="bagli")yedek(k,v)};
+/* Bağlantı anahtarının ikinci kopyası: telefon bir depoyu temizlese bile eşleşme kaybolmaz, bilgisayardan kaldırılana dek sürer. */
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open("vyron",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const yedek=async(k,v)=>{try{const d=await idb();d.transaction("k","readwrite").objectStore("k").put(v,k)}catch(_){}},yedekAl=async k=>{try{const d=await idb();return await new Promise(ok=>{const r=d.transaction("k").objectStore("k").get(k);r.onsuccess=()=>ok(r.result||"");r.onerror=()=>ok("")})}catch(_){return""}};
+const dug=(m,f,c="d")=>{const b=el("button",{className:c,type:"button"},m);b.onclick=async()=>{b.disabled=true;not("");try{await f()}catch(e){not(e.message)}b.disabled=false};return b};
+const ham=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+const yaz=s=>btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const ev=a=>/^http:\/\/(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|169\.254\.)[\d.]+:\d{2,5}(\/|$)/.test(a); // yalnız ev ağındaki bilgisayara gidilir
+const kurulu=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function goster(b,...k){$("b").textContent=b;ic.replaceChildren(...k)}
+function coz(m){try{const o=JSON.parse(new TextDecoder().decode(ham(m.trim())));if(o.k&&o.t&&ev(o.b))return o}catch(_){}throw Error(/^\s*\d{6}\s*$/.test(m)?"Bu 6 haneli kod başka bir bağlantı için. Bilgisayarda Ayarlar, Seni arasın bölümünde \"iPhone'u bağla\"ya bas ve karekodu kamerayla okut.":"Bağlantı kodu geçerli değil. Bilgisayarda yeni karekod açıp okut.")}
+/* Kod adresin # kısmında gelir, sunucuya gitmez. iOS ana ekrana eklerken yalnız çerezi taşıdığı için 30 dakikalık çerezde durur. */
+const sakla=k=>{document.cookie=`vk=${k};max-age=${k?1800:0};path=${location.pathname.replace(/[^/]*$/,"")};secure;samesite=strict`;koy("vk",k?JSON.stringify([k,Date.now()]):"")};
+const sakli=()=>{const c=/(?:^|; )vk=([\w-]+)/.exec(document.cookie);if(c)return c[1];try{const[k,z]=JSON.parse(al("vk"));return Date.now()-z<18e5?k:""}catch(_){return""}};
+if(location.hash.length>40){const k=location.hash.slice(1);try{coz(k);sakla(k)}catch(e){not(e.message)}history.replaceState(null,"",location.pathname)}
+async function ac(kod){
+  const o=coz(kod);if(!("PushManager" in window)||!("Notification" in window))throw Error("Bu telefon ana ekran bildirimlerini desteklemiyor. iOS 16.4 ya da üstü gerekiyor.");
+  if(await Notification.requestPermission()!=="granted")throw Error("Bildirim izni verilmedi. iPhone Ayarlar, Bildirimler, VYRON'dan açabilirsin.");
+  const r=await navigator.serviceWorker.ready,eski=await r.pushManager.getSubscription();if(eski)await eski.unsubscribe();
+  const s=(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ham(o.k)})).toJSON();
+  if(o.s){goster("Bağlanıyor…");const yeni=yazB(crypto.getRandomValues(new Uint8Array(32))),h=await hatAc(yeni),g=await hatAc(o.s,h.bekle);
+    try{const c=await h.gonder({op:"bagla",t:o.t,s:yeni,sub:{endpoint:s.endpoint,keys:s.keys}},null,g);if(c.op!=="tamam")throw Error("Karekodun süresi dolmuş ya da kullanılmış. Bilgisayarda yeni karekod açıp okut.")}catch(e){h.kapat();kur();throw e}finally{g.kapat()}
+    koy("hat",yeni);koy("bagli","1");sakla("");HAT=h;return konusma("Bağlandı. Bir şey sormak istersen düğmeye bas ve konuş.")}
+  const a=el("a",{className:"d",href:`${o.b}/iphone/bagla#${yaz(JSON.stringify({t:o.t,s:{endpoint:s.endpoint,keys:s.keys}}))}`,target:"_blank",rel:"noopener"},"Bilgisayarıma bağla");a.onclick=()=>{koy("bagli","1");sakla("")};
+  goster("Son adım",el("p",{},"Telefonun bilgisayarınla aynı Wi-Fi'da olsun. Açılan sayfada \"Bağlandı\" yazınca bitti."),a)}
+function kur(){
+  const k=sakli();if(k)return goster("Bildirimlere izin ver",el("p",{},"Önemli bir şey olduğunda VYRON seni buradan arar. Konuşmalar telefonunda ve bilgisayarında şifrelenir."),dug("Bildirimlere izin ver",()=>ac(k)));
+  const t=el("textarea",{placeholder:"Bağlantı kodu",ariaLabel:"Bağlantı kodu",autocapitalize:"none",spellcheck:false});
+  goster("Bilgisayarını bağla",el("p",{},"Bir önceki sayfadaki \"Kodu kopyala\"ya bastıysan kodu buraya yapıştır. Basmadıysan bilgisayarda Ayarlar, Seni arasın, \"iPhone'u bağla\"ya basıp karekodu kamerayla yeniden okut."),t,dug("Panodan yapıştır",async()=>{let m;try{m=await navigator.clipboard.readText()}catch(_){throw Error("Kutuya uzun basıp Yapıştır'ı seç.")}t.value=m;coz(m)},"d ik"),dug("Bildirimlere izin ver",()=>ac(t.value)))}
+async function bak(){
+  if(!al("hat"))for(const k of["hat","bagli"]){const v=await yedekAl(k);if(v)koy(k,v)}
+  if(al("hat")){if(al("hat")&&!bak.y){bak.y=1;yedek("hat",al("hat"));navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}}
+  if(!kurulu){const k=sakli();if(!k)return goster("Önce karekodu okut",el("p",{},"Bilgisayardaki VYRON'da Ayarlar, Seni arasın bölümünü aç, \"iPhone'u bağla\"ya bas ve çıkan karekodu iPhone'unun kamerasıyla okut."));
+    const b=dug("Kodu kopyala",async()=>{await navigator.clipboard.writeText(k);b.textContent="Kopyalandı"},"d ik");
+    return goster("VYRON'u ana ekranına ekle",el("ol",{},el("li",{},"Safari'de Paylaş simgesine dokun."),el("li",{},"\"Ana Ekrana Ekle\"yi seç ve Ekle'ye bas."),el("li",{},"Ana ekrandaki VYRON simgesini aç.")),el("p",{},"Kod kendiliğinden geçer. VYRON yine de kod sorarsa bu düğmeyle kopyalayıp yapıştır."),b)}
+  if(al("hat"))return hatli();
+  let s=null;try{const r=await(await caches.open("vyron-arama")).match("son");s=r&&await r.json()}catch(_){}
+  if(s&&s.u&&Date.now()-s.at<(s.son?18e5:120000)&&ev(s.u)){navigator.serviceWorker.ready.then(r=>r.getNotifications()).then(l=>l.forEach(n=>n.close())).catch(()=>{});return goster(s.son?"VYRON seni aradı":"VYRON seni arıyor",el("p",{},"Konuşmak için aç. Telefonun bilgisayarınla aynı Wi-Fi'da olmalı."),el("a",{className:"d",href:s.u,target:"_blank",rel:"noopener"},"Aç"));}
+  if(al("bagli"))return goster("VYRON hazır",el("p",{},"Önemli bir şey olduğunda buradan haber alırsın. Bu sayfayı kapatabilirsin."),dug("Yeniden bağla",kur,"d ik"));kur()}
+
+/* ---------- telefon hattı: iki uçta şifreli ---------- */
+/* Yalnız şifreli iletileri taşıyan canlı hat; anahtar herkese açık türdendir, tabloya bir şey yazılmaz. */
+const R="https://wtytkgudfshwefntzguy.supabase.co",RK="sb_publishable_-K1b32G6vSLWihLaOK8aIQ_jNjmMCVw",PARCA=120000,yazB=b=>{let s="";new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return yaz(s)},kod=new TextEncoder(),coz8=new TextDecoder();let HAT=null;
+async function hatAc(gizli,bekle={}){
+  const kok=await crypto.subtle.importKey("raw",ham(gizli),"HKDF",false,["deriveBits"]),tur=(ad,n)=>crypto.subtle.deriveBits({name:"HKDF",hash:"SHA-256",salt:kod.encode("vyron-hat-1"),info:kod.encode(ad)},kok,n*8);
+  const konu=async y=>"vy"+[...new Uint8Array(await tur("konu-"+y,16))].map(x=>x.toString(16).padStart(2,"0")).join(""),an=async(y,is)=>crypto.subtle.importKey("raw",await tur("anahtar-"+y,32),"AES-GCM",false,[is]);
+  const [ky,kg,ay,ag]=[await konu("y"),await konu("g"),await an("y","encrypt"),await an("g","decrypt")],gorulen=new Set();let ws=null,hz=null,atis=0,bitti=false;const kutu={};
+  const birles=p=>{if(!p||!(p.t>0&&p.t<=24&&p.n>=0&&p.n<p.t))return"";if(p.t===1)return p.d;const k=kutu[p.k]=kutu[p.k]||[];k[p.n]=p.d;if(k.filter(x=>x!=null).length<p.t)return"";delete kutu[p.k];return k.join("")};
+  const al_=async m=>{const g=birles(m);if(!g)return;try{const b=ham(g);
+      const d=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12),additionalData:kod.encode("g")},ag,b.slice(12))),n=d.indexOf(10),h=JSON.parse(coz8.decode(d.slice(0,n)));
+      if(gorulen.has(h.i)||Math.abs(Date.now()/1000-h.z)>150)return;gorulen.add(h.i);h.ses=d.length>n+1?d.slice(n+1):null;const f=bekle[h.re];if(f){delete bekle[h.re];f(h)}}catch(_){}};
+  const dinle=()=>{if(ws&&ws.readyState<2)return hz;clearInterval(atis);const w=ws=new WebSocket(`${R.replace("http","ws")}/realtime/v1/websocket?apikey=${RK}&vsn=1.0.0`);
+    hz=new Promise((ok,ko)=>{const z=setTimeout(()=>ko(Error("Bağlantı kurulamadı. İnternetini denetle.")),12000);w.onopen=()=>{w.send(JSON.stringify({topic:"realtime:"+kg,event:"phx_join",ref:"j",join_ref:"j",payload:{config:{broadcast:{ack:false,self:false},presence:{key:""},private:false}}}));atis=setInterval(()=>w.readyState===1&&w.send('{"topic":"phoenix","event":"heartbeat","payload":{},"ref":"h"}'),25000)};
+      w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.event==="phx_reply"&&m.ref==="j"){clearTimeout(z);m.payload.status==="ok"?ok():ko(Error("Bağlantı kurulamadı."))}else if(m.event==="broadcast"&&m.payload)al_(m.payload.payload)};
+      w.onclose=()=>{clearTimeout(z);ko(Error("Bağlantı koptu."));if(!bitti&&ws===w&&!document.hidden)setTimeout(()=>{if(ws===w&&!bitti)dinle()},1500)}});hz.catch(()=>{});return hz};dinle();
+  return{bekle,dinle,yenile(){dinle()},kapat(){bitti=true;clearInterval(atis);if(ws)ws.close()},
+    async gonder(h,ek,yol){await dinle();
+      const i=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("");const soz=new Promise((ok,ko)=>{bekle[i]=ok;setTimeout(()=>{if(bekle[i]){delete bekle[i];ko(Error("Bilgisayarına ulaşamadım. Açık, VYRON çalışıyor ve internete bağlı mı?"))}},h.op==="merhaba"?12000:75000)});soz.catch(()=>{});
+      await(yol||this).yolla({...h,i},ek);return soz},
+    async yolla(h,ek){
+      const bas=kod.encode(JSON.stringify({z:Math.floor(Date.now()/1000),...h})+"\n"),d=new Uint8Array(bas.length+(ek?ek.byteLength:0));d.set(bas);if(ek)d.set(new Uint8Array(ek),bas.length);
+      const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:kod.encode("y")},ay,d)),t=new Uint8Array(12+c.length);t.set(iv);t.set(c,12);
+      const y=yazB(t),k=Math.random().toString(36).slice(2)+Date.now().toString(36),n=Math.ceil(y.length/PARCA);if(n>24)throw Error("Konuşma çok uzun oldu, daha kısa sor.");
+      for(let i=0;i<n;i++){let r;try{r=await fetch(`${R}/realtime/v1/api/broadcast`,{method:"POST",headers:{apikey:RK,"Content-Type":"application/json"},body:JSON.stringify({messages:[{topic:ky,event:"m",payload:{k,n:i,t:n,d:y.slice(i*PARCA,(i+1)*PARCA)}}]})})}catch(_){throw Error("İnternet bağlantın yok gibi görünüyor.")}
+        if(!r.ok)throw Error(r.status===429?"Kısa sürede çok fazla konuşuldu. Birkaç dakika sonra yeniden dene.":"İletilemedi, yeniden dene.")}}}}
+
+/* ---------- konuşma ekranı ---------- */
+const ses=new Audio();ses.setAttribute("playsinline","");
+const SESSIZ="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+const kilit=()=>{try{ses.pause();ses.src=SESSIZ;ses.play().catch(()=>{})}catch(_){}}; // iOS yalnız dokunuşla açılmış sesi sonradan çalar
+let cag="",gel=false,kayit=null,mesgul=false,ekran=null;
+function konusma(ilk){
+  gel=false;document.body.classList.add("kon");const dr=el("p",{className:"dr",role:"status"}),sen=el("p",{className:"sen"}),soz=el("p",{className:"soz"},ilk||"Sormak istediğin bir şey varsa düğmeye bas ve konuş."),onay=el("div",{className:"iki",hidden:true}),m=el("button",{type:"button",className:"mik"});
+  soz.setAttribute("aria-live","polite");m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/></svg>';
+  const g=el("input",{type:"text",placeholder:"İstersen yaz",ariaLabel:"Yazarak sor",maxLength:500}),y=el("form",{className:"yaz"},g,el("button",{className:"d ik",type:"submit"},"Yolla"));
+  const hal=(a,b)=>{dr.textContent=a;m.setAttribute("aria-label",b||a)},bos=()=>hal("Konuşmak için bas","Konuş");
+  const cal=async r=>{soz.textContent=r.say;sen.textContent=r.heard?"Sen: "+r.heard:"";onay.hidden=!r.approval;if(r.c)cag=r.end?"":r.c;
+    if(r.ses){if(ses._u)URL.revokeObjectURL(ses._u);ses._u=URL.createObjectURL(new Blob([r.ses],{type:"audio/mpeg"}));ses.src=ses._u;hal("VYRON konuşuyor. Kesmek için bas","Sesi kes ve konuş");ses.onended=bos;try{await ses.play()}catch(_){bos();dr.replaceChildren(dug("Dinle",()=>ses.play(),"d ik"))}}
+    else{bos();try{const u=new SpeechSynthesisUtterance(r.say);u.lang="tr-TR";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}};
+  const sor=async(h,ek)=>{if(mesgul)return;mesgul=true;m.disabled=true;not("");onay.hidden=true;hal("Düşünüyor…");try{await cal(await HAT.gonder({c:cag,...h},ek))}catch(e){not(e.message);bos()}mesgul=false;m.disabled=false};
+  onay.append(dug("Evet",()=>{kilit();return sor({op:"soz",text:"evet"})}),dug("Hayır",()=>{kilit();return sor({op:"soz",text:"hayır"})},"d ik"));
+  m.onclick=async()=>{
+    if(kayit){kayit.stop();return}if(mesgul)return;kilit();not("");let a;try{a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(_){return not("Mikrofona izin verilmedi. iPhone Ayarlar'da VYRON için mikrofonu açabilir ya da yazarak sorabilirsin.")}
+    const tip=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x=>MediaRecorder.isTypeSupported(x))||"",k=kayit=new MediaRecorder(a,{...(tip?{mimeType:tip}:{}),audioBitsPerSecond:32000}),p=[],bas=Date.now(),z=setTimeout(()=>k.state==="recording"&&k.stop(),60000);
+    k.ondataavailable=e=>e.data.size&&p.push(e.data);k.onstop=async()=>{clearTimeout(z);a.getTracks().forEach(t=>t.stop());kayit=null;m.classList.remove("on");if(Date.now()-bas<500){bos();return not("Çok kısa oldu. Bas, konuş, bitince yeniden bas.")}const b=new Blob(p,{type:k.mimeType});await sor({op:"soz",m:k.mimeType||tip},await b.arrayBuffer())};
+    k.start();m.classList.add("on");hal("Dinliyorum. Bitince yeniden bas","Bitir ve gönder")};
+  y.onsubmit=e=>{e.preventDefault();const v=g.value.trim();if(!v)return;g.value="";g.blur();kilit();sor({op:"soz",text:v})};
+  goster("VYRON",soz,sen,onay,m,dr,y,dug("Telefonu yeniden bağla",()=>{document.body.classList.remove("kon");koy("hat","");HAT.kapat();HAT=null;bak()},"sd"));bos();ekran={sor}}
+function geliyor(id,kacan){
+  if(ekran&&mesgul||kayit)return;document.body.classList.remove("kon");gel=true;
+  goster(kacan?"VYRON seni aradı":"VYRON seni arıyor",el("p",{},kacan?"Açamadın. Neden aradığını dinlemek için bas.":"Açınca konuşmaya başlar."),el("div",{className:"iki"},dug("Reddet",async()=>{sil();konusma();HAT.gonder({op:"kapat",c:id}).catch(()=>{})},"d ik"),dug(kacan?"Dinle":"Aç",async()=>{kilit();sil();cag=id;konusma(" ");ekran.sor({op:"ac",c:id})})))}
+const sil=()=>caches.open("vyron-arama").then(k=>k.delete("son")).catch(()=>{});
+/* iOS bildirim adresini değiştirmişse bilgisayara yenisini bildirir; yeniden karekod okutmak gerekmez */
+async function tazele(r){
+  if(!r.k||Notification.permission!=="granted")return;const w=await navigator.serviceWorker.ready;let s=await w.pushManager.getSubscription();
+  if(!s)s=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ham(r.k)});const j=s.toJSON(),iz=[...new Uint8Array(await crypto.subtle.digest("SHA-256",kod.encode(j.endpoint)))].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,24);
+  if(iz!==r.iz)await HAT.gonder({op:"abone",sub:{endpoint:j.endpoint,keys:j.keys}})}
+/* Bilgisayar kapalıyken gelen arama: metin bildirimin içinde şifreli gelir, telefon kendi sesiyle okur. Haberler herkese açık başlıklardır. */
+const BULUT=R+"/functions/v1/vyron-bekci";
+function bekci(s){
+  document.body.classList.remove("kon");gel=true;fetch(BULUT,{method:"POST",body:JSON.stringify({is:"gordum",no:s.w,kalem:s.k})}).catch(()=>{});
+  const oku=t=>{const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";const v=speechSynthesis.getVoices().find(x=>x.lang==="tr-TR");if(v)u.voice=v;speechSynthesis.speak(u)};
+  goster(s.son?"VYRON seni aradı":"VYRON seni arıyor",el("p",{},"Bilgisayarın kapalı. Haberin telefonunda hazır."),el("div",{className:"iki"},dug("Reddet",()=>{sil();gel=false;ekran=null;konusma()},"d ik"),dug(s.son?"Dinle":"Aç",async()=>{
+    speechSynthesis.cancel();oku(s.y);sil();const kut=el("div",{});kut.style.cssText="display:grid;gap:12px";goster("VYRON",el("p",{className:"soz"},s.y),kut,dug("Sesi kes",()=>speechSynthesis.cancel(),"d ik"),dug("Kapat",()=>{speechSynthesis.cancel();gel=false;ekran=null;konusma()}));
+    if(s.h){try{const l=(await(await fetch(BULUT+"?haber="+Math.floor(Date.now()/1000-86400))).json()).haber.filter((x,i,a)=>a.findIndex(y=>y.kaynak===x.kaynak)===i||i<8).slice(0,5);
+      if(l.length)oku("Haberlerde öne çıkanlar. "+l.map(x=>x.baslik).join(". "));l.forEach(x=>{const a=el("a",{href:/^https?:/.test(x.adres)?x.adres:"#",target:"_blank",rel:"noopener noreferrer"},x.baslik);a.style.color="#dfe6ff";kut.append(el("p",{},a,el("br",{}),x.kaynak))})}catch(_){kut.append(el("p",{},"Haberlere şu an ulaşılamadı."))}}})))}
+async function hatli(){
+  if(!HAT)HAT=await hatAc(al("hat"));else HAT.yenile();if(!ekran)konusma();
+  let s=null;try{const r=await(await caches.open("vyron-arama")).match("son");s=r&&await r.json()}catch(_){}
+  if(s&&s.y&&Date.now()-s.at<(s.son?864e5:70000))return bekci(s);
+  if(s&&s.c&&Date.now()-s.at<55000)return geliyor(s.c,false);
+  try{const r=await HAT.gonder({op:"merhaba"});not("");tazele(r).catch(()=>{});if(r.cagri&&r.cagri.state!=="acik")geliyor(r.cagri.id,r.cagri.state==="cevapsiz");else if(gel)konusma()}catch(e){not(e.message)}}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>not("Bildirim hizmeti açılamadı."));navigator.serviceWorker.addEventListener("message",()=>{if(!mesgul&&!kayit)bak()})}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!document.querySelector("textarea")&&!mesgul&&!kayit)bak()});bak();
+</script></body></html>
