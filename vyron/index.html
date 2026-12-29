@@ -13,7 +13,10 @@ body.kon img{display:none}body.kon h1{font-size:21px;color:#b4bfe2;font-weight:5
 <script>
 "use strict";
 const $=i=>document.getElementById(i),ic=$("ic"),el=(a,o,...k)=>{const e=Object.assign(document.createElement(a),o);e.append(...k);return e},not=m=>{$("n").textContent=m||""};
-const al=k=>{try{return localStorage.getItem(k)||""}catch(_){return""}},koy=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const al=k=>{try{return localStorage.getItem(k)||""}catch(_){return""}},koy=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}if(k==="hat"||k==="bagli")yedek(k,v)};
+/* Bağlantı anahtarının ikinci kopyası: telefon bir depoyu temizlese bile eşleşme kaybolmaz, bilgisayardan kaldırılana dek sürer. */
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open("vyron",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const yedek=async(k,v)=>{try{const d=await idb();d.transaction("k","readwrite").objectStore("k").put(v,k)}catch(_){}},yedekAl=async k=>{try{const d=await idb();return await new Promise(ok=>{const r=d.transaction("k").objectStore("k").get(k);r.onsuccess=()=>ok(r.result||"");r.onerror=()=>ok("")})}catch(_){return""}};
 const dug=(m,f,c="d")=>{const b=el("button",{className:c,type:"button"},m);b.onclick=async()=>{b.disabled=true;not("");try{await f()}catch(e){not(e.message)}b.disabled=false};return b};
 const ham=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
 const yaz=s=>btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -40,6 +43,8 @@ function kur(){
   const t=el("textarea",{placeholder:"Bağlantı kodu",ariaLabel:"Bağlantı kodu",autocapitalize:"none",spellcheck:false});
   goster("Bilgisayarını bağla",el("p",{},"Bir önceki sayfadaki \"Kodu kopyala\"ya bastıysan kodu buraya yapıştır. Basmadıysan bilgisayarda Ayarlar, Seni arasın, \"iPhone'u bağla\"ya basıp karekodu kamerayla yeniden okut."),t,dug("Panodan yapıştır",async()=>{let m;try{m=await navigator.clipboard.readText()}catch(_){throw Error("Kutuya uzun basıp Yapıştır'ı seç.")}t.value=m;coz(m)},"d ik"),dug("Bildirimlere izin ver",()=>ac(t.value)))}
 async function bak(){
+  if(!al("hat"))for(const k of["hat","bagli"]){const v=await yedekAl(k);if(v)koy(k,v)}
+  if(al("hat")){if(al("hat")&&!bak.y){bak.y=1;yedek("hat",al("hat"));navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}}
   if(!kurulu){const k=sakli();if(!k)return goster("Önce karekodu okut",el("p",{},"Bilgisayardaki VYRON'da Ayarlar, Seni arasın bölümünü aç, \"iPhone'u bağla\"ya bas ve çıkan karekodu iPhone'unun kamerasıyla okut."));
     const b=dug("Kodu kopyala",async()=>{await navigator.clipboard.writeText(k);b.textContent="Kopyalandı"},"d ik");
     return goster("VYRON'u ana ekranına ekle",el("ol",{},el("li",{},"Safari'de Paylaş simgesine dokun."),el("li",{},"\"Ana Ekrana Ekle\"yi seç ve Ekle'ye bas."),el("li",{},"Ana ekrandaki VYRON simgesini aç.")),el("p",{},"Kod kendiliğinden geçer. VYRON yine de kod sorarsa bu düğmeyle kopyalayıp yapıştır."),b)}
@@ -100,11 +105,26 @@ function geliyor(id,kacan){
   if(ekran&&mesgul||kayit)return;document.body.classList.remove("kon");gel=true;
   goster(kacan?"VYRON seni aradı":"VYRON seni arıyor",el("p",{},kacan?"Açamadın. Neden aradığını dinlemek için bas.":"Açınca konuşmaya başlar."),el("div",{className:"iki"},dug("Reddet",async()=>{sil();konusma();HAT.gonder({op:"kapat",c:id}).catch(()=>{})},"d ik"),dug(kacan?"Dinle":"Aç",async()=>{kilit();sil();cag=id;konusma(" ");ekran.sor({op:"ac",c:id})})))}
 const sil=()=>caches.open("vyron-arama").then(k=>k.delete("son")).catch(()=>{});
+/* iOS bildirim adresini değiştirmişse bilgisayara yenisini bildirir; yeniden karekod okutmak gerekmez */
+async function tazele(r){
+  if(!r.k||Notification.permission!=="granted")return;const w=await navigator.serviceWorker.ready;let s=await w.pushManager.getSubscription();
+  if(!s)s=await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ham(r.k)});const j=s.toJSON(),iz=[...new Uint8Array(await crypto.subtle.digest("SHA-256",kod.encode(j.endpoint)))].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,24);
+  if(iz!==r.iz)await HAT.gonder({op:"abone",sub:{endpoint:j.endpoint,keys:j.keys}})}
+/* Bilgisayar kapalıyken gelen arama: metin bildirimin içinde şifreli gelir, telefon kendi sesiyle okur. Haberler herkese açık başlıklardır. */
+const BULUT=R+"/functions/v1/vyron-bekci";
+function bekci(s){
+  document.body.classList.remove("kon");gel=true;fetch(BULUT,{method:"POST",body:JSON.stringify({is:"gordum",no:s.w,kalem:s.k})}).catch(()=>{});
+  const oku=t=>{const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";const v=speechSynthesis.getVoices().find(x=>x.lang==="tr-TR");if(v)u.voice=v;speechSynthesis.speak(u)};
+  goster(s.son?"VYRON seni aradı":"VYRON seni arıyor",el("p",{},"Bilgisayarın kapalı. Haberin telefonunda hazır."),el("div",{className:"iki"},dug("Reddet",()=>{sil();gel=false;ekran=null;konusma()},"d ik"),dug(s.son?"Dinle":"Aç",async()=>{
+    speechSynthesis.cancel();oku(s.y);sil();const kut=el("div",{});kut.style.cssText="display:grid;gap:12px";goster("VYRON",el("p",{className:"soz"},s.y),kut,dug("Sesi kes",()=>speechSynthesis.cancel(),"d ik"),dug("Kapat",()=>{speechSynthesis.cancel();gel=false;ekran=null;konusma()}));
+    if(s.h){try{const l=(await(await fetch(BULUT+"?haber="+Math.floor(Date.now()/1000-86400))).json()).haber.filter((x,i,a)=>a.findIndex(y=>y.kaynak===x.kaynak)===i||i<8).slice(0,5);
+      if(l.length)oku("Haberlerde öne çıkanlar. "+l.map(x=>x.baslik).join(". "));l.forEach(x=>{const a=el("a",{href:/^https?:/.test(x.adres)?x.adres:"#",target:"_blank",rel:"noopener noreferrer"},x.baslik);a.style.color="#dfe6ff";kut.append(el("p",{},a,el("br",{}),x.kaynak))})}catch(_){kut.append(el("p",{},"Haberlere şu an ulaşılamadı."))}}})))}
 async function hatli(){
   if(!HAT)HAT=await hatAc(al("hat"));else HAT.yenile();if(!ekran)konusma();
   let s=null;try{const r=await(await caches.open("vyron-arama")).match("son");s=r&&await r.json()}catch(_){}
+  if(s&&s.y&&Date.now()-s.at<(s.son?864e5:70000))return bekci(s);
   if(s&&s.c&&Date.now()-s.at<55000)return geliyor(s.c,false);
-  try{const r=await HAT.gonder({op:"merhaba"});not("");if(r.cagri&&r.cagri.state!=="acik")geliyor(r.cagri.id,r.cagri.state==="cevapsiz");else if(gel)konusma()}catch(e){not(e.message)}}
+  try{const r=await HAT.gonder({op:"merhaba"});not("");tazele(r).catch(()=>{});if(r.cagri&&r.cagri.state!=="acik")geliyor(r.cagri.id,r.cagri.state==="cevapsiz");else if(gel)konusma()}catch(e){not(e.message)}}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>not("Bildirim hizmeti açılamadı."));navigator.serviceWorker.addEventListener("message",()=>{if(!mesgul&&!kayit)bak()})}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!document.querySelector("textarea")&&!mesgul&&!kayit)bak()});bak();
 </script></body></html>
